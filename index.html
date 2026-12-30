@@ -848,5 +848,79 @@ document.getElementById("partyYorr").onclick=function(){
   };
 })();
 </script>
+<style>
+.seksiYorr{max-width:980px;margin:34px auto;padding:0 14px}
+.seksiYorr h2{text-align:center;font-size:30px;font-weight:900;margin-bottom:6px}
+.seksiYorr p{text-align:center;font-size:13px;margin-bottom:18px}
+.gridKecilYorr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kartuKecilYorr{background:#fff;border:3px solid #111;border-radius:18px;box-shadow:4px 4px 0 #111;padding:14px;position:relative}
+.badgeKecilYorr{position:absolute;top:10px;right:10px;font-size:9px;font-weight:900;border:2px solid #111;border-radius:999px;padding:4px 7px;background:#d9f99d}
+.kartuKecilYorr h3{font-size:21px;font-weight:900;margin:4px 0 8px}
+.disclaimerYorr{background:#ffd400;border:2px solid #111;border-radius:10px;padding:8px;font-size:10px;line-height:1.4;margin-bottom:10px}
+.spekYorr{border:2px solid #111;border-radius:12px;padding:10px;font-size:12px;line-height:1.9;margin-bottom:10px}
+.spekYorr b{float:right}
+.hargaKecilYorr{font-size:10px;font-weight:900;letter-spacing:1px}
+.hargaKecilYorr span{display:block;font-size:23px;letter-spacing:0;margin:2px 0 10px}
+.deployYorr{width:100%;background:#111;color:#fff;border:3px solid #111;border-radius:12px;padding:12px 6px;font-weight:900;font-size:13px;cursor:pointer}
+.deployYorr:active{transform:translate(2px,2px)}
+</style>
+
+<script>
+(function(){
+  const egg=[
+    ["3GB","100%","3072 MB","6072 MB","Rp 7.500"],
+    ["4GB","120%","4096 MB","7096 MB","Rp 9.500"],
+    ["5GB","140%","5120 MB","8120 MB","Rp 11.500"],
+    ["6GB","160%","6144 MB","9144 MB","Rp 14.500"],
+    ["7GB","180%","7168 MB","10168 MB","Rp 15.500"]
+  ];
+  const python=[
+    ["3GB","60%","3076 MB","6144 MB","Rp 6.000"],
+    ["4GB","80%","4096 MB","8192 MB","Rp 7.000"],
+    ["5GB","100%","5120 MB","10240 MB","Rp 8.000"],
+    ["6GB","120%","6144 MB","12288 MB","Rp 9.000"],
+    ["7GB","140%","7168 MB","14336 MB","Rp 10.000"],
+    ["8GB","160%","8192 MB","16384 MB","Rp 11.000"],
+    ["9GB","180%","9216 MB","18432 MB","Rp 12.000"]
+  ];
+
+  function bikinSeksi(judul,sub,data,badge,tombol,disclaimer){
+    const seksi=document.createElement("section");
+    seksi.className="seksiYorr";
+    seksi.innerHTML=`<h2>${judul}</h2><p>${sub}</p><div class="gridKecilYorr">`+
+      data.map(d=>`
+      <div class="kartuKecilYorr">
+        <div class="badgeKecilYorr">● ${badge}</div>
+        <div style="font-size:24px">${badge==="EGGVPS"?"🐧":"🐍"}</div>
+        <h3>${badge==="EGGVPS"?"Paket":"Python"} ${d[0]}</h3>
+        ${disclaimer?`<div class="disclaimerYorr">⚠ <b>DISCLAIMER</b><br>Produk panel (Egg VPS) berbasis Docker terisolasi untuk bot/web. Bukan full root VPS asli.</div>`:`<div class="disclaimerYorr" style="background:#e0f2fe">⚡ Support run script Python, cocok untuk bot & automation.</div>`}
+        <div class="spekYorr">
+          CPU <b>${d[1]}</b><br>
+          RAM <b>${d[2]}</b><br>
+          Storage <b>${d[3]}</b>
+        </div>
+        <div class="hargaKecilYorr">HARGA PER BULAN<span>${d[4]}</span></div>
+        <button class="deployYorr" data-produk="${badge} ${d[0]}" data-harga="${d[4]}">⚡ ${tombol}</button>
+      </div>`).join("")+"</div>";
+    return seksi;
+  }
+
+  const eggSeksi=bikinSeksi("🐧 EggVPS","Paket EggVPS kecil-kecil, spek tetap ngebut",egg,"EGGVPS","DEPLOY VPS",true);
+  const pythonSeksi=bikinSeksi("🐍 Python Node","Optimized Python Hosting Server",python,"PYTHON NODE","DEPLOY PYTHON",false);
+
+  const footer=document.querySelector("footer");
+  if(footer){footer.before(eggSeksi,pythonSeksi);}
+  else{document.body.append(eggSeksi,pythonSeksi);}
+
+  document.querySelectorAll(".deployYorr").forEach(btn=>{
+    btn.onclick=function(){
+      const username=prompt("Masukkan username panel kamu:");
+      if(!username) return;
+      const pesan=`HALO KAK YORR AKU MAU BELI\n\nProduk: ${btn.dataset.produk}\nHarga: ${btn.dataset.harga}\nUsername Panel: ${username}\n\nDitunggu pembayarannya kak`;
+      window.open("https://wa.me/6283844183164?text="+encodeURIComponent(pesan),"_blank");
+    };
+  });
+})();
+</script>
 </body>
 </html>
