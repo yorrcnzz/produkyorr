@@ -256,5 +256,32 @@ tampil=function(menu){
 <a id="waMelayang" href="https://wa.me/6283844183164?text=HALO%20KAK%20YORR%20AKU%20MAU%20TANYA" target="_blank">
   <span class="titik"></span>💬 Chat Owner
 </a>
+<style>
+.card{position:relative}
+.statusReady{
+  position:absolute;top:14px;left:14px;
+  display:flex;align-items:center;gap:6px;
+  background:#eafff3;color:#008a4b;
+  border:2px solid #111;border-radius:999px;
+  padding:5px 11px;font-size:11px;font-weight:900;
+  box-shadow:2px 2px 0 #111;z-index:2;
+}
+.statusReady i{
+  width:9px;height:9px;border-radius:50%;background:#00c853;
+  animation:readyKedip 1s ease-in-out infinite;
+}
+@keyframes readyKedip{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.75)}}
+.card h3{margin-top:34px}
+</style>
+
+<script>
+document.querySelectorAll(".card.cari-item").forEach(k=>{
+  if(k.querySelector(".statusReady"))return;
+  const s=document.createElement("span");
+  s.className="statusReady";
+  s.innerHTML="<i></i>READY";
+  k.prepend(s);
+});
+</script>
 </body>
 </html>
