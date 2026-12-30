@@ -468,5 +468,45 @@ document.querySelectorAll("a,button").forEach(el=>{
   }
 });
 </script>
+<style>
+.logoHidup{animation:logoGoyang 2s ease-in-out infinite;display:inline-block}
+@keyframes logoGoyang{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(2deg) scale(1.06)}}
+.titikHidup{display:inline-block;width:9px;height:9px;border-radius:50%;background:#00c853;border:2px solid #111;vertical-align:middle;animation:titikKedip .8s infinite}
+@keyframes titikKedip{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,200,83,.7)}50%{opacity:.4;box-shadow:0 0 0 7px rgba(0,200,83,0)}}
+.badgeRekom{
+  position:absolute;top:-16px;right:14px;z-index:5;
+  background:#ff004c;color:#fff;font-weight:900;font-size:12px;letter-spacing:1px;
+  padding:7px 12px;border:3px solid #111;border-radius:999px;
+  box-shadow:4px 4px 0 #111;transform:rotate(3deg);
+  animation:badgeLoncat 1s ease-in-out infinite;
+}
+@keyframes badgeLoncat{0%,100%{transform:rotate(3deg) translateY(0) scale(1)}50%{transform:rotate(-2deg) translateY(-5px) scale(1.07)}}
+.kartuRekom{margin-top:26px!important;background:#fffbe6!important}
+</style>
+
+<script>
+// Logo kedap-kedip
+document.querySelectorAll("header *,div *").forEach(el=>{
+  if(el.children.length===0 && el.innerText && el.innerText.trim()==="YorrShop"){
+    el.classList.add("logoHidup");
+  }
+  if(el.children.length===0 && el.innerText && el.innerText.includes("ENTERPRISE CLOUD")){
+    el.innerHTML='<span class="titikHidup"></span> '+el.innerText.replace("•","").trim();
+  }
+});
+
+// Badge DIREKOMENDASIKAN di PUBLIC5GB
+document.querySelectorAll(".card").forEach(kartu=>{
+  if(kartu.innerText.includes("PUBLIC5GB")){
+    kartu.classList.add("kartuRekom");
+    kartu.style.position="relative";
+    kartu.style.overflow="visible";
+    const badge=document.createElement("div");
+    badge.className="badgeRekom";
+    badge.innerText="⭐ DIREKOMENDASIKAN";
+    kartu.appendChild(badge);
+  }
+});
+</script>
 </body>
 </html>
