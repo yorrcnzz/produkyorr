@@ -438,5 +438,35 @@ const ivBaru=setInterval(()=>{
   document.getElementById("persenBaru").innerText=pb+"%";
 },90);
 </script>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+Tawk_API.onLoad=function(){ Tawk_API.hideWidget(); };
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b34c0d68331e403d2e6a6c4/1kb312i4i';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+
+<script>
+document.querySelectorAll("a,button").forEach(el=>{
+  const teks=el.innerText.toLowerCase();
+  if(teks.includes("owner")){
+    el.addEventListener("click",e=>{
+      e.preventDefault();
+      e.stopPropagation();
+      if(window.Tawk_API && Tawk_API.maximize){
+        Tawk_API.showWidget();
+        Tawk_API.maximize();
+      }
+    },true);
+  }
+});
+</script>
 </body>
 </html>
