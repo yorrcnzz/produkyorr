@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YorrShop - Enterprise Cloud</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f7f7f5;color:#111;padding-top:150px}
+#loading{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.spin{width:74px;height:74px;border-radius:50%;border:10px solid #111;border-top-color:#ffc400;animation:putar .8s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+#loading b{letter-spacing:5px;font-size:13px}
+header{position:fixed;top:0;left:0;right:0;background:#ffc400;border-bottom:3px solid #111;padding:12px;z-index:99}
+.logo{font-size:24px;font-weight:900}
+.logo small{display:block;font-size:10px;letter-spacing:3px}
+nav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+nav button,nav a{padding:11px;border:2px solid #111;border-radius:10px;background:#fff;color:#111;font-weight:900;text-align:center;text-decoration:none;box-shadow:3px 3px 0 #111}
+nav .kuning{background:#ffb300}nav .hijau{background:#00bfa6;color:#fff}nav .biru{background:#5aa9ff;color:#fff}nav .hitam{background:#111;color:#ffc400}
+main{max-width:760px;margin:auto;padding:18px 14px 40px}
+.pill{display:block;width:max-content;margin:8px auto;padding:8px 16px;border:2px solid #111;border-radius:999px;background:#fff;font-weight:900;font-size:12px;box-shadow:3px 3px 0 #111}
+h1{text-align:center;font-size:42px;line-height:1.05;margin:18px 0}
+h1 span{background:#ffc400;padding:0 10px;border:3px solid #111;border-radius:10px;box-shadow:4px 4px 0 #111}
+.hero,.card{background:#fff;border:3px solid #111;border-radius:18px;padding:20px;margin:18px 0;box-shadow:6px 6px 0 #111}
+.hero{text-align:center;line-height:1.6}
+.badge{display:inline-block;background:#00bfa6;color:#fff;border:2px solid #111;border-radius:9px;padding:8px 14px;font-weight:900;margin-top:14px}
+.tombol{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.tombol a{background:#111;color:#fff;padding:14px 20px;border-radius:12px;text-decoration:none;font-weight:900;border:2px solid #111;box-shadow:4px 4px 0 #999}
+.tombol a.putih{background:#fff;color:#111}
+#cari{width:100%;padding:15px;border:3px solid #111;border-radius:999px;font-size:16px;text-align:center;outline:none;box-shadow:4px 4px 0 #111;margin:10px 0 4px}
+h2{text-align:center;font-size:32px;margin:34px 0 6px}
+h2 span{background:#ffc400;border:3px solid #111;border-radius:10px;padding:0 10px;box-shadow:4px 4px 0 #111}
+.tag{float:right;border:2px solid #111;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:900;background:#fff}
+.card h3{font-size:28px;margin:8px 0}
+.desc{border:2px solid #ddd;border-radius:12px;padding:12px;color:#444;line-height:1.5;margin:12px 0}
+.row{display:flex;justify-content:space-between;border:1px solid #e5e5e5;border-radius:10px;padding:12px;margin:8px 0}
+.row b{color:#6d28d9}
+.harga{font-size:30px;font-weight:900;margin:14px 0}
+.order{display:block;text-align:center;background:#111;color:#fff;padding:16px;border-radius:12px;text-decoration:none;font-weight:900}
+.order.kuning{background:#ffc400;color:#111;border:2px solid #111}
+.link{display:block;background:#fff;border:2px solid #111;border-radius:12px;padding:14px;margin:10px 0;color:#111;text-decoration:none;font-weight:800;box-shadow:3px 3px 0 #111;word-break:break-all}
+footer{text-align:center;padding:30px 14px;line-height:1.7;color:#444}
+.sembunyi{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="loading"><div class="spin"></div><b>INITIALIZING SYSTEM</b><span id="persen">0%</span></div>
+
+<header>
+<div class="logo">⬛ YorrShop <small>● ENTERPRISE CLOUD</small></div>
+<nav>
+<button onclick="tampil('panel')">📌 Panel</button>
+<button class="kuning" onclick="tampil('nokos')">🍃 Nokos</button>
+<button class="hijau" onclick="tampil('sewa')">🤖 Sewa Bot</button>
+<a class="biru" href="https://t.me/YorrOfficialShop_Bot">Telegram</a>
+<button class="hitam" onclick="tampil('semua')">🚀 Semua</button>
+<a href="https://wa.me/6283844183164">👤 Owner</a>
+</nav>
+</header>
+
+<main>
+<span class="pill">● PREMIUM PTERODACTYL HOSTING</span>
+<h1>Next Gen<br><span id="ketik">Cloud Hosting.</span></h1>
+
+<div class="hero">
+Kebutuhan kamu, <b>YORR</b> solusinya. Panel public cocok untuk run script berat, nokos Indonesia, dan sewa bot.
+<br><span class="badge">🛡️ Anti-DDoS L7 Protected</span>
+</div>
+
+<div class="tombol">
+<a href="#katalog">Mulai Sekarang →</a>
+<a class="putih" href="https://whatsapp.com/channel/0029Vb9D0mkEKyZNIdiedP0k">⭐ Testimoni</a>
+<a class="putih" href="https://wa.me/6283844183164">Customer Service</a>
+</div>
+
+<input id="cari" placeholder="🔍 Cari panel / nokos / sewa...">
+
+<div id="katalog">
+<section id="sec-panel"><h2>Deploy <span>Panel</span></h2><div id="panel"></div></section>
+<section id="sec-nokos"><h2>List <span>Nokos</span></h2><div id="nokos"></div></section>
+<section id="sec-sewa"><h2>Sewa <span>Bot</span></h2><div id="sewa"></div></section>
+</div>
+
+<h2>Channel <span>Yorr</span></h2>
+<a class="link" href="https://whatsapp.com/channel/0029Vb8HsL3IXnlrRqkzsT3s">📢 Channel YorrOfficial</a>
+<a class="link" href="https://whatsapp.com/channel/0029VawoaT33mFY5F3KhAN17">📚 Channel Info Script</a>
+<a class="link" href="https://whatsapp.com/channel/0029Vb9D0mkEKyZNIdiedP0k">⭐ Channel Testimoni YorrShop</a>
+<a class="link" href="https://chat.whatsapp.com/F9v8KqLmuX2ICj5tA2hQmO">👥 Grup Khusus Main Bot</a>
+<a class="link" href="https://lynk.id/yorrdev">📂 Produk Lainnya: lynk.id/yorrdev</a>
+<a class="link" href="https://msha.ke/yorrofficialhq">🌐 Website Media YorrOfficial</a>
+<a class="link" href="https://saweria.co/yorrdev">❤️ Donasi Owner: saweria.co/yorrdev</a>
+
+<div class="hero">
+<b>⚠️ PERINGATAN</b><br>
+Nomor asli YorrOffc hanya <b>083844183164</b><br>
+🎫 Code Promo: <b>YORR3Z5T</b>
+</div>
+</main>
+
+<footer>
+<b style="color:#111;font-size:24px">YorrShop</b><br>
+Infrastruktur cloud generasi terbaru. Didesain oleh developer, untuk developer.<br><br>
+© 2026 YORRSHOP NETWORK. ENGINEERED WITH ❤️ IN INDONESIA.<br>
+<span class="badge">● ALL SYSTEMS OPERATIONAL</span>
+</footer>
+
+<script>
+let p=0;const iv=setInterval(()=>{p+=5;document.getElementById("persen").innerText=p>=100?"100% - SYSTEM READY":p+"%";if(p>=100){clearInterval(iv);setTimeout(()=>loading.style.display="none",350)}},45);
+
+const kata=["Cloud Hosting.","VPS Server.","Panel Public.","Nokos Indo.","Sewa Bot."];
+let ki=0,ci=0,hapus=false;
+setInterval(()=>{const t=kata[ki];ci+=hapus?-1:1;ketik.innerText=t.slice(0,ci)+"_";if(ci===t.length){hapus=true;ci+=6}if(ci<=0){hapus=false;ki=(ki+1)%kata.length;ci=0}},85);
+
+const wa=t=>"https://wa.me/6283844183164?text="+encodeURIComponent(t);
+
+const panel=[
+["PUBLIC3GB","100%","3048 MB","5500 MB","Rp 6.500"],
+["PUBLIC4GB","125%","4048 MB","6548 MB","Rp 7.500"],
+["PUBLIC5GB","160%","5048 MB","7548 MB","Rp 8.000"],
+["PUBLIC6GB","180%","6048 MB","8528 MB","Rp 9.500"],
+["PUBLIC7GB","220%","7048 MB","10579 MB","Rp 11.000"],
+["PUBLIC8GB","250%","8049 MB","11700 MB","Rp 12.500"],
+["PUBLICUNLI","290%","Unlimited","Unlimited","Rp 16.500"]
+];
+panelEl=document.getElementById("panel");
+panelEl.innerHTML=panel.map(x=>`<div class="card cari-item"><span class="tag">PUBLIC</span><h3>${x[0]}</h3>High performance server node.<div class="desc">Panel Public, node oversell ringan, khusus run script Node.js & Bot WA 24/7. Aman, 1 Admin Only Owner! ⚡</div><div class="row"><span>CPU Limit</span><b>${x[1]}</b></div><div class="row"><span>RAM Memory</span><b>${x[2]}</b></div><div class="row"><span>Storage</span><b>${x[3]}</b></div><small>HARGA PER BULAN</small><div class="harga">${x[4]}</div><a class="order" href="${wa("HALO KAK YORR AKU MAU BELI "+x[0]+"\nCPU: "+x[1]+"\nRAM: "+x[2]+"\nStorage: "+x[3]+"\nHarga: "+x[4])}">🛒 ORDER NODE</a></div>`).join("");
+
+const nokos="3425:3.300,3461:3.300,3178:3.400,1329:3.400,3455:3.400,3267:3.400,3448:3.400,3417:3.400,3500:3.400,3334:3.500,3168:3.500,3061:3.700,3327:3.700,3289:3.700,3333:3.800,3479:3.900,3029:4.000,1170:4.100,3468:4.500,3492:4.500,3435:4.700,3499:4.800,3457:4.800,3450:4.900,3537:5.300,2878:5.300,3345:5.400,3451:5.700,3530:5.700,2368:5.900,2739:6.000,2272:6.200,3406:6.200,3187:7.100,3483:7.700,3001:8.000,Yorr:9.100,3330:9.100,3370:10.000,3546:10.700,2295:10.800,2263:10.900,3459:10.900,3193:11.000,54:12.300,3502:16.200,2738:16.800,3487:17.800,3532:18.000,3478:18.000,3521:18.000,2920:18.000,3559:18.000,3529:18.000,3542:18.000,3522:18.000,3524:18.000,3553:18.000,3509:18.000,3516:18.000".split(",");
+document.getElementById("nokos").innerHTML=nokos.map(x=>{const[a,b]=x.split(":");return `<div class="card cari-item"><span class="tag">NOKOS</span><h3>Server #${a}</h3><div class="desc">Nokos Indonesia, order langsung ke owner YorrOffc.</div><small>HARGA</small><div class="harga">Rp ${b}</div><a class="order kuning" href="${wa("HALO KAK YORR AKU MAU BELI NOKOSNYA\nServer #"+a+" Harga: "+b+"rb")}">🛒 ORDER NOKOS</a></div>`}).join("");
+
+const sewa=[["5 hari","Rp 3.000"],["10 hari","Rp 5.000"],["15 hari","Rp 7.000"],["20 hari","Rp 10.000"],["25 hari","Rp 12.000"],["30 hari","Rp 15.000"],["Permanent","Rp 25.000"],["Jadi owner bot","Rp 27.000"],["Jadi bot permanent","Rp 20.000"],["Partner YorrOfficial","Rp 100.000"],["Tangan kanan YorrOfficial","Rp 110.000"]];
+document.getElementById("sewa").innerHTML=sewa.map(x=>`<div class="card cari-item"><span class="tag">VIP EXCLUSIVE</span><h3>${x[0]}</h3><div class="desc">Diskon Sewa Bot YorrShop. Untuk partner dan tangan kanan tidak ada diskon ya.</div><small>HARGA</small><div class="harga">${x[1]}</div><a class="order kuning" href="${wa("HALO KAK YORR AKU MAU SEWA BOT\n"+x[0]+" harga "+x[1])}">👑 ORDER SEWA BOT</a></div>`).join("");
+
+function tampil(m){
+["panel","nokos","sewa"].forEach(x=>document.getElementById("sec-"+x).classList.toggle("sembunyi",m!=="semua"&&m!==x));
+document.getElementById("katalog").scrollIntoView({behavior:"smooth"});
+}
+cari.oninput=()=>{const q=cari.value.toLowerCase();document.querySelectorAll(".cari-item").forEach(k=>k.classList.toggle("sembunyi",!k.innerText.toLowerCase().includes(q)))};
+</script>
+</body>
+</html>
