@@ -204,5 +204,35 @@ document.addEventListener("click",e=>{
   kartu.classList.add("kepilih");
 },true);
 </script>
+<style>
+@keyframes geserMasuk{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+.geser{animation:geserMasuk .45s cubic-bezier(.22,1,.36,1) both}
+</style>
+<script>
+tampil=function(menu){
+  ["panel","nokos","sewa"].forEach(x=>{
+    const sec=document.getElementById("sec-"+x);
+    const tampilkan=menu==="semua"||menu===x;
+    sec.classList.toggle("sembunyi",!tampilkan);
+    if(tampilkan){
+      sec.querySelectorAll(".card").forEach((k,i)=>{
+        k.classList.remove("geser","muncul");
+        void k.offsetWidth;
+        k.style.animationDelay=Math.min(i,8)*0.06+"s";
+        k.classList.add("geser");
+      });
+    }
+  });
+  const tujuan=menu==="semua"
+    ? document.getElementById("katalog")
+    : document.getElementById("sec-"+menu);
+  setTimeout(()=>{
+    window.scrollTo({
+      top:tujuan.getBoundingClientRect().top+window.scrollY-165,
+      behavior:"smooth"
+    });
+  },60);
+};
+</script>
 </body>
 </html>
