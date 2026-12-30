@@ -234,5 +234,27 @@ tampil=function(menu){
   },60);
 };
 </script>
+<style>
+#waMelayang{
+  position:fixed;right:16px;bottom:16px;z-index:9998;
+  display:flex;align-items:center;gap:8px;
+  background:#25d366;color:#fff;text-decoration:none;
+  font-weight:900;font-size:15px;
+  padding:14px 18px;border:3px solid #111;border-radius:999px;
+  box-shadow:4px 4px 0 #111;
+  animation:waNapas 1.8s ease-in-out infinite;
+}
+#waMelayang:active{transform:translate(4px,4px);box-shadow:0 0 0 #111}
+#waMelayang .titik{
+  width:10px;height:10px;border-radius:50%;background:#fff;
+  animation:waKedip 1s ease-in-out infinite;
+}
+@keyframes waNapas{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes waKedip{0%,100%{opacity:1}50%{opacity:.25}}
+</style>
+
+<a id="waMelayang" href="https://wa.me/6283844183164?text=HALO%20KAK%20YORR%20AKU%20MAU%20TANYA" target="_blank">
+  <span class="titik"></span>💬 Chat Owner
+</a>
 </body>
 </html>
