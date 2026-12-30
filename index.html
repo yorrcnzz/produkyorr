@@ -708,5 +708,42 @@ document.getElementById("partyYorr").onclick=function(){
 .latarGalaxy{background:#fff7e8!important}
 .latarGalaxy h1,.latarGalaxy h2,.latarGalaxy p,.latarGalaxy span{color:#111!important}
 </style>
+<style>
+#ketikYorr{
+  position:fixed;left:50%;bottom:9%;transform:translateX(-50%);
+  z-index:99999;width:86%;max-width:520px;text-align:center;
+  font-family:"Courier New",monospace;font-weight:700;
+  font-size:15px;line-height:1.6;color:#111;
+  background:#fff;border:3px solid #111;border-radius:16px;
+  box-shadow:5px 5px 0 #111;padding:14px 16px;
+}
+#kursorYorr{animation:kursorKedip .7s steps(1) infinite;color:#ff004c}
+@keyframes kursorKedip{50%{opacity:0}}
+</style>
+
+<div id="ketikYorr"><span id="isiKetikYorr"></span><span id="kursorYorr">▌</span></div>
+
+<script>
+(function(){
+  const teks="Halo, selamat datang di website Yorr Official. Di sini ada berbagai produk Panel, VPS, Nokos, dan Script. Silakan pilih produk favoritmu, harga bersahabat, proses cepat, dan Owner siap membantu...";
+  const isi=document.getElementById("isiKetikYorr");
+  const kotak=document.getElementById("ketikYorr");
+  let i=0;
+  const ngetik=setInterval(()=>{
+    isi.innerText=teks.slice(0,++i);
+    if(i>=teks.length) clearInterval(ngetik);
+  },42);
+
+  const cek=setInterval(()=>{
+    if(!document.body.innerText.includes("Selamat Datang di")){
+      clearInterval(cek); clearInterval(ngetik);
+      kotak.style.transition="opacity .4s";
+      kotak.style.opacity="0";
+      setTimeout(()=>kotak.remove(),450);
+    }
+  },150);
+  setTimeout(()=>{if(kotak.parentNode)kotak.remove();},9000);
+})();
+</script>
 </body>
 </html>
