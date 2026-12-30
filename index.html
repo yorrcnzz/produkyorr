@@ -673,5 +673,41 @@ document.addEventListener("click",function(e){
   },7000);
 })();
 </script>
+<script>
+(function(){
+  const galaxy=document.getElementById("galaxyYorr");
+  if(galaxy) galaxy.style.zIndex="99990";
+
+  const paksa=setInterval(()=>{
+    const semua=[...document.querySelectorAll("div,section")];
+    const loading=semua.find(el=>
+      el.innerText &&
+      el.innerText.includes("Selamat Datang di") &&
+      el.getBoundingClientRect().height>innerHeight*.6
+    );
+    if(!loading) return;
+
+    let el=loading;
+    for(let i=0;i<7 && el && el!==document.body;i++){
+      el.style.setProperty("background","transparent","important");
+      el.style.setProperty("background-color","transparent","important");
+      el.style.position="relative";
+      el.style.zIndex="99991";
+      el=el.parentElement;
+    }
+
+    loading.querySelectorAll("*").forEach(x=>{
+      const teks=(x.innerText||"").trim();
+      if(teks!=="Yorr Official" && !x.querySelector("img")){
+        if(x.getBoundingClientRect().width>innerWidth*.7){
+          x.style.setProperty("background","transparent","important");
+        }
+      }
+    });
+  },50);
+
+  setTimeout(()=>clearInterval(paksa),7000);
+})();
+</script>
 </body>
 </html>
