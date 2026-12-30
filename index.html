@@ -357,5 +357,31 @@ document.querySelectorAll(".card,.hero,.faqItem").forEach((k,i)=>{
   k.style.animationDelay=(i*0.18)+"s";
 });
 </script>
+<style>
+.card,.hero,.faqItem{
+  position:relative!important;
+  border:3px solid transparent!important;
+  background:#fff!important;
+  animation:none!important;
+}
+.faqItem.buka{background:#fffbe6!important}
+.card::before,.hero::before,.faqItem::before{
+  content:"";
+  position:absolute;inset:-3px;
+  border-radius:21px;
+  padding:3px;
+  background:linear-gradient(90deg,#ff004c,#ff8a00,#ffc400,#00c853,#00b0ff,#7c4dff,#ff00e5,#ff004c);
+  background-size:300% 100%;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+          mask-composite:exclude;
+  pointer-events:none;
+  animation:lampuJalan 2.2s linear infinite;
+}
+@keyframes lampuJalan{
+  0%{background-position:0% 0;filter:hue-rotate(0deg)}
+  100%{background-position:300% 0;filter:hue-rotate(360deg)}
+}
+</style>
 </body>
 </html>
