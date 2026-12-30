@@ -331,5 +331,31 @@ document.querySelectorAll(".faqItem").forEach(item=>{
   };
 });
 </script>
+<style>
+.card,.hero,.faqItem{
+  border:3px solid transparent!important;
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    linear-gradient(90deg,#ff004c,#ff8a00,#ffc400,#00c853,#00b0ff,#7c4dff,#ff00e5,#ff004c) border-box!important;
+  background-size:100% 100%,300% 100%!important;
+  animation:garisJalan 3s linear infinite;
+}
+.faqItem.buka{
+  background:
+    linear-gradient(#fffbe6,#fffbe6) padding-box,
+    linear-gradient(90deg,#ff004c,#ff8a00,#ffc400,#00c853,#00b0ff,#7c4dff,#ff00e5,#ff004c) border-box!important;
+  background-size:100% 100%,300% 100%!important;
+}
+@keyframes garisJalan{
+  0%{background-position:0 0,0% 0}
+  100%{background-position:0 0,300% 0}
+}
+</style>
+
+<script>
+document.querySelectorAll(".card,.hero,.faqItem").forEach((k,i)=>{
+  k.style.animationDelay=(i*0.18)+"s";
+});
+</script>
 </body>
 </html>
