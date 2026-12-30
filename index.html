@@ -922,5 +922,37 @@ document.getElementById("partyYorr").onclick=function(){
   });
 })();
 </script>
+<script>
+(function(){
+  // 1. Matikan Next Gen yang dobel, sisakan satu
+  const semuaNext=document.querySelectorAll("#nextGenYorr");
+  semuaNext.forEach((el,i)=>{ if(i>0) el.style.display="none"; });
+
+  // 2. Kasih nama ke seksi EggVPS & Python biar bisa dituju
+  document.querySelectorAll(".seksiYorr").forEach(seksi=>{
+    if(seksi.innerText.includes("EggVPS")) seksi.id="seksiEggYorr";
+    if(seksi.innerText.includes("Python Node")) seksi.id="seksiPythonYorr";
+  });
+
+  // 3. Tambah tombol EggVPS & Python di menu atas
+  const tombolOwner=[...document.querySelectorAll("a,button")].find(el=>el.innerText.trim().includes("Owner"));
+  if(!tombolOwner) return;
+  const menu=tombolOwner.parentElement;
+
+  function bikinTombol(teks,warna,tujuan){
+    const b=document.createElement("button");
+    b.innerText=teks;
+    b.style.cssText=`background:${warna};color:#111;border:3px solid #111;border-radius:12px;padding:12px 6px;font-weight:900;font-size:14px;box-shadow:3px 3px 0 #111;cursor:pointer;width:100%`;
+    b.onclick=function(){
+      const target=document.getElementById(tujuan);
+      if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
+      else alert("Seksiya belum kepasang cuy");
+    };
+    menu.appendChild(b);
+  }
+  bikinTombol("🐧 EggVPS","#d9f99d","seksiEggYorr");
+  bikinTombol("🐍 Python","#bae6fd","seksiPythonYorr");
+})();
+</script>
 </body>
 </html>
