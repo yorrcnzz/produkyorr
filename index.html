@@ -283,5 +283,53 @@ document.querySelectorAll(".card.cari-item").forEach(k=>{
   k.prepend(s);
 });
 </script>
+<style>
+#faq{max-width:760px;margin:10px auto 30px;padding:0 14px}
+#faq h2{text-align:center;font-size:32px;margin:20px 0}
+#faq h2 span{background:#ffc400;border:3px solid #111;border-radius:10px;padding:0 10px;box-shadow:4px 4px 0 #111}
+.faqItem{background:#fff;border:3px solid #111;border-radius:16px;margin:12px 0;box-shadow:5px 5px 0 #111;overflow:hidden}
+.faqTanya{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:0;padding:18px;font-size:16px;font-weight:900;text-align:left;cursor:pointer}
+.faqTanya b{font-size:24px;transition:transform .3s ease}
+.faqItem.buka .faqTanya b{transform:rotate(45deg)}
+.faqJawab{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faqJawab p{padding:0 18px 18px;line-height:1.6;color:#444}
+.faqItem.buka{background:#fffbe6}
+</style>
+
+<script>
+const faq=document.createElement("div");
+faq.id="faq";
+faq.innerHTML=`
+<h2>Tanya <span>Jawab</span></h2>
+${[
+["Panel aktif berapa lama?","Panel aktif 1 bulan kak, sesuai harga per bulan di kartu panelnya. Mau perpanjang tinggal chat owner sebelum masa aktifnya habis."],
+["Cara ordernya gimana?","Pencet tombol ORDER di produk yang kakak mau, nanti langsung diarahkan ke WhatsApp owner dengan pesan yang sudah terisi otomatis. Tinggal kirim saja."],
+["Bayarnya pakai apa?","Tanya langsung ke owner saat order ya kak, biar dikasih metode pembayaran yang sedang aktif. Jangan transfer ke nomor selain owner 083844183164."],
+["Nokosnya garansi tidak?","Tanya garansi ke owner sebelum order ya kak, soalnya tiap server nokos berbeda. Screenshot server yang kakak mau lalu kirim ke owner."],
+["Sewa bot permanent maksudnya apa?","Botnya disewa permanent sesuai paketnya, tidak perlu perpanjang bulanan seperti paket harian. Detailnya chat owner saja biar jelas."],
+["Ada code promo tidak?","Ada kak, code promonya YORR3Z5T. Sebutkan saat order ke owner."]
+].map(x=>`
+<div class="faqItem">
+  <button class="faqTanya">${x[0]}<b>+</b></button>
+  <div class="faqJawab"><p>${x[1]}</p></div>
+</div>`).join("")}
+`;
+document.querySelector("footer").before(faq);
+
+document.querySelectorAll(".faqItem").forEach(item=>{
+  item.querySelector(".faqTanya").onclick=()=>{
+    const jawab=item.querySelector(".faqJawab");
+    const lagiBuka=item.classList.contains("buka");
+    document.querySelectorAll(".faqItem").forEach(x=>{
+      x.classList.remove("buka");
+      x.querySelector(".faqJawab").style.maxHeight="0px";
+    });
+    if(!lagiBuka){
+      item.classList.add("buka");
+      jawab.style.maxHeight=jawab.scrollHeight+"px";
+    }
+  };
+});
+</script>
 </body>
 </html>
