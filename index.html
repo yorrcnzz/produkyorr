@@ -383,5 +383,60 @@ document.querySelectorAll(".card,.hero,.faqItem").forEach((k,i)=>{
   100%{background-position:300% 0;filter:hue-rotate(360deg)}
 }
 </style>
+<style>
+#loading{
+  display:flex!important;
+  background:radial-gradient(circle at 50% 35%,#fff7d6,#ffffff 65%)!important;
+  transition:opacity .6s ease,transform .6s ease;
+  overflow:hidden;
+}
+#loading.selesai{opacity:0;transform:scale(1.06);pointer-events:none}
+#loading .spin,#loading b,#loading #persen{display:none!important}
+.fotoLoading{
+  width:230px;height:230px;object-fit:cover;object-position:top;
+  border-radius:50%;border:5px solid #ffc400;
+  box-shadow:0 0 0 4px #111,10px 10px 0 #111;
+  animation:fotoNaik 1.6s ease-in-out infinite;
+}
+@keyframes fotoNaik{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+.sambut{font-size:26px;font-weight:900;text-align:center;line-height:1.25;padding:0 24px;animation:sambutMasuk .7s ease both}
+.sambut span{background:#ffc400;border:3px solid #111;border-radius:10px;padding:0 10px;box-shadow:4px 4px 0 #111}
+@keyframes sambutMasuk{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.barLoading{width:240px;height:18px;border:3px solid #111;border-radius:999px;overflow:hidden;background:#fff;box-shadow:4px 4px 0 #111}
+.barLoading i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ff004c,#ffc400,#00c853,#00b0ff,#7c4dff);background-size:200% 100%;animation:barJalan 1s linear infinite;transition:width .15s ease}
+@keyframes barJalan{to{background-position:200% 0}}
+.persenBaru{font-weight:900;letter-spacing:3px;font-size:13px}
+.bintang{position:absolute;font-size:22px;animation:bintangJatuh linear infinite;pointer-events:none}
+@keyframes bintangJatuh{from{transform:translateY(-40px) rotate(0)}to{transform:translateY(110vh) rotate(300deg)}}
+</style>
+
+<script>
+const loadBaru=document.getElementById("loading");
+loadBaru.insertAdjacentHTML("beforeend",`
+  <img class="fotoLoading" src="https://files.catbox.moe/x588ss.jpg" alt="Yorr Official">
+  <div class="sambut">Selamat Datang di<br>Website <span>Yorr Official</span> ✨</div>
+  <div class="barLoading"><i id="isiBar"></i></div>
+  <div class="persenBaru" id="persenBaru">0%</div>
+`);
+for(let i=0;i<18;i++){
+  const b=document.createElement("div");
+  b.className="bintang";
+  b.innerText=["✨","⭐","💛"][i%3];
+  b.style.left=Math.random()*100+"vw";
+  b.style.top="-40px";
+  b.style.animationDuration=(2.5+Math.random()*2.5)+"s";
+  b.style.animationDelay=(-Math.random()*3)+"s";
+  loadBaru.appendChild(b);
+}
+let pb=0;
+const ivBaru=setInterval(()=>{
+  pb+=4;
+  if(pb>=100){pb=100;clearInterval(ivBaru);
+    setTimeout(()=>loadBaru.classList.add("selesai"),350);
+  }
+  document.getElementById("isiBar").style.width=pb+"%";
+  document.getElementById("persenBaru").innerText=pb+"%";
+},90);
+</script>
 </body>
 </html>
