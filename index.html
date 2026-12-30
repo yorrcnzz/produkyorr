@@ -582,5 +582,96 @@ document.addEventListener("click",function(e){
   }
 });
 </script>
+<style>
+#galaxyYorr{position:fixed;inset:0;z-index:9997;background:radial-gradient(circle at 50% 40%,#2b1055 0%,#120826 45%,#03010a 100%);overflow:hidden;transition:opacity .6s}
+#galaxyYorr canvas{width:100%;height:100%;display:block}
+.nebulaYorr{position:absolute;border-radius:50%;filter:blur(45px);opacity:.55;animation:nebulaGerak 5s ease-in-out infinite alternate}
+@keyframes nebulaGerak{from{transform:translate(0,0) scale(1)}to{transform:translate(35px,-25px) scale(1.18)}}
+.bintangJatuhYorr{position:absolute;width:130px;height:3px;border-radius:99px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-28deg);animation:jatuhYorr 1.1s ease-in forwards}
+@keyframes jatuhYorr{from{transform:translate(0,0) rotate(-28deg);opacity:1}to{transform:translate(-340px,190px) rotate(-28deg);opacity:0}}
+.loadingGalaxyYorr{background:transparent!important;color:#fff!important}
+.loadingGalaxyYorr *{color:#fff!important}
+.loadingGalaxyYorr img{box-shadow:0 0 45px #8b5cff,0 0 90px #00d4ff!important}
+</style>
+
+<script>
+(function(){
+  const layer=document.createElement("div");
+  layer.id="galaxyYorr";
+  layer.innerHTML=`
+    <div class="nebulaYorr" style="width:320px;height:320px;left:-90px;top:8%;background:#7b2fff"></div>
+    <div class="nebulaYorr" style="width:280px;height:280px;right:-80px;top:38%;background:#0077ff;animation-delay:-2s"></div>
+    <div class="nebulaYorr" style="width:220px;height:220px;left:22%;bottom:-70px;background:#ff2fb3;opacity:.35"></div>
+    <canvas id="canvasGalaxyYorr"></canvas>`;
+  document.body.appendChild(layer);
+
+  const canvas=document.getElementById("canvasGalaxyYorr");
+  const ctx=canvas.getContext("2d");
+  let W,H,bintang=[];
+  function ukuran(){
+    W=canvas.width=innerWidth; H=canvas.height=innerHeight;
+    bintang=Array.from({length:260},()=>({
+      x:Math.random()*W-W/2, y:Math.random()*H-H/2,
+      z:Math.random()*W, pz:0
+    }));
+  }
+  ukuran(); addEventListener("resize",ukuran);
+
+  let jalan=true;
+  function gambar(){
+    if(!jalan) return;
+    ctx.fillStyle="rgba(3,1,10,.32)";
+    ctx.fillRect(0,0,W,H);
+    ctx.save(); ctx.translate(W/2,H/2);
+    bintang.forEach(b=>{
+      b.pz=b.z; b.z-=9;
+      if(b.z<1){b.x=Math.random()*W-W/2;b.y=Math.random()*H-H/2;b.z=W;b.pz=b.z;}
+      const x=b.x/b.z*W, y=b.y/b.z*W;
+      const px=b.x/b.pz*W, py=b.y/b.pz*W;
+      const r=Math.max(.4,(1-b.z/W)*3.2);
+      ctx.strokeStyle=Math.random()>.82?"#ffd54a":"#ffffff";
+      ctx.lineWidth=r; ctx.lineCap="round";
+      ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(x,y); ctx.stroke();
+    });
+    ctx.restore();
+    requestAnimationFrame(gambar);
+  }
+  gambar();
+
+  const jatuh=setInterval(()=>{
+    const s=document.createElement("div");
+    s.className="bintangJatuhYorr";
+    s.style.left=(45+Math.random()*55)+"%";
+    s.style.top=(Math.random()*38)+"%";
+    layer.appendChild(s);
+    setTimeout(()=>s.remove(),1200);
+  },850);
+
+  function cariLoading(){
+    return [...document.querySelectorAll("div,section")].find(el=>
+      el.innerText && el.innerText.includes("Selamat Datang di") &&
+      el.getBoundingClientRect().height>innerHeight*.65
+    );
+  }
+  const cek=setInterval(()=>{
+    const loading=cariLoading();
+    if(loading){
+      loading.classList.add("loadingGalaxyYorr");
+      loading.style.zIndex="9998";
+    }else{
+      clearInterval(cek); clearInterval(jatuh);
+      layer.style.opacity="0";
+      setTimeout(()=>{jalan=false;layer.remove();},650);
+    }
+  },120);
+
+  setTimeout(()=>{
+    if(document.body.contains(layer)){
+      layer.style.opacity="0";
+      setTimeout(()=>{jalan=false;layer.remove();},650);
+    }
+  },7000);
+})();
+</script>
 </body>
 </html>
