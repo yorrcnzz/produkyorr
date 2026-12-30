@@ -954,5 +954,54 @@ document.getElementById("partyYorr").onclick=function(){
   bikinTombol("🐍 Python","#bae6fd","seksiPythonYorr");
 })();
 </script>
+<style>
+#badgeChannelYorr{
+  display:flex;justify-content:center;padding:18px 14px 4px;
+}
+#badgeChannelYorr a{
+  display:flex;align-items:center;gap:13px;text-decoration:none;color:#111;
+  background:#fff;border:3px solid #111;border-radius:20px;
+  box-shadow:5px 5px 0 #111;padding:14px 18px;max-width:430px;width:100%;
+}
+#badgeChannelYorr a:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #111}
+.ikonChannelYorr{
+  width:52px;height:52px;flex:0 0 52px;border-radius:50%;
+  background:#25d366;border:3px solid #111;
+  display:flex;align-items:center;justify-content:center;font-size:26px;
+}
+#angkaChannelYorr{font-size:27px;font-weight:900;line-height:1}
+.teksChannelYorr{font-size:12px;font-weight:700;line-height:1.4}
+.panahChannelYorr{margin-left:auto;font-size:22px;font-weight:900}
+.titikOnlineYorr{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;border:2px solid #111;animation:kedipOnline 1s infinite}
+@keyframes kedipOnline{50%{opacity:.25}}
+</style>
+
+<script>
+(function(){
+  const badge=document.createElement("div");
+  badge.id="badgeChannelYorr";
+  badge.innerHTML=`
+    <a href="https://whatsapp.com/channel/0029VawoaT33mFY5F3KhAN17" target="_blank">
+      <div class="ikonChannelYorr">📢</div>
+      <div>
+        <div id="angkaChannelYorr">0</div>
+        <div class="teksChannelYorr"><span class="titikOnlineYorr"></span> Pengikut Channel YorrOfficial<br>Tap buat gabung</div>
+      </div>
+      <div class="panahChannelYorr">›</div>
+    </a>`;
+
+  const nextGen=document.getElementById("nextGenYorr");
+  if(nextGen) nextGen.after(badge);
+  else document.body.prepend(badge);
+
+  const target=27452, tempat=document.getElementById("angkaChannelYorr");
+  let sekarang=0;
+  const hitung=setInterval(()=>{
+    sekarang+=Math.ceil(target/55);
+    if(sekarang>=target){sekarang=target;clearInterval(hitung);}
+    tempat.innerText=sekarang.toLocaleString("id-ID")+"+";
+  },28);
+})();
+</script>
 </body>
 </html>
