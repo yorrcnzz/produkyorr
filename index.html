@@ -534,5 +534,53 @@ document.querySelectorAll("*").forEach(el=>{
   }
 });
 </script>
+<style>
+.bintangMeledak{
+  position:fixed;z-index:99999;pointer-events:none;
+  font-size:26px;will-change:transform,opacity;
+}
+</style>
+
+<script>
+function ledakinBintang(x,y){
+  const isi=["⭐","✨","💛","🌟","💫"];
+  for(let i=0;i<70;i++){
+    const b=document.createElement("div");
+    b.className="bintangMeledak";
+    b.innerText=isi[Math.floor(Math.random()*isi.length)];
+    b.style.left=x+"px";
+    b.style.top=y+"px";
+    b.style.fontSize=(16+Math.random()*24)+"px";
+    document.body.appendChild(b);
+
+    const arah=Math.random()*Math.PI*2;
+    const jauh=120+Math.random()*320;
+    const dx=Math.cos(arah)*jauh;
+    const dy=Math.sin(arah)*jauh-160;
+
+    b.animate([
+      {transform:"translate(-50%,-50%) rotate(0deg) scale(1)",opacity:1},
+      {transform:`translate(${dx}px,${dy+420}px) rotate(${Math.random()*720-360}deg) scale(.4)`,opacity:0}
+    ],{
+      duration:1100+Math.random()*700,
+      easing:"cubic-bezier(.17,.67,.35,1)"
+    }).onfinish=()=>b.remove();
+  }
+}
+
+document.addEventListener("click",function(e){
+  const tombol=e.target.closest("a,button");
+  if(!tombol) return;
+  if(!tombol.innerText.toUpperCase().includes("ORDER")) return;
+
+  ledakinBintang(e.clientX,e.clientY);
+
+  const link=tombol.href;
+  if(link && link.includes("wa.me")){
+    e.preventDefault();
+    setTimeout(()=>window.open(link,"_blank"),950);
+  }
+});
+</script>
 </body>
 </html>
