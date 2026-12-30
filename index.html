@@ -628,5 +628,70 @@ document.addEventListener("click",function(e){
   setTimeout(()=>clearInterval(cek),7000);
 })();
 </script>
+<style>
+#tanteYorr{position:fixed;left:14px;bottom:16px;z-index:9999;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#tanteYorr img{
+  width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:top;
+  border:3px solid #111;box-shadow:4px 4px 0 #111;background:#fff;
+  animation:tanteNapas 2s ease-in-out infinite;
+}
+@keyframes tanteNapas{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+#tanteYorr.loncat img{animation:tanteLoncat .55s ease}
+@keyframes tanteLoncat{0%{transform:translateY(0)}35%{transform:translateY(-42px) rotate(-12deg) scale(1.12)}70%{transform:translateY(0) scale(.92)}100%{transform:scale(1)}}
+#omonganTante{
+  background:#fff;color:#111;border:3px solid #111;border-radius:16px;
+  box-shadow:3px 3px 0 #111;padding:8px 11px;margin-bottom:8px;
+  font-weight:900;font-size:12px;max-width:150px;line-height:1.35;
+  animation:omonganGoyang 2s ease-in-out infinite;
+}
+@keyframes omonganGoyang{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.hatiTante{position:fixed;z-index:10000;pointer-events:none}
+</style>
+
+<div id="tanteYorr">
+  <div id="omonganTante">Halo cuy 👋</div>
+  <img src="https://files.catbox.moe/x588ss.jpg">
+</div>
+
+<script>
+const tante=document.getElementById("tanteYorr");
+const omongan=document.getElementById("omonganTante");
+const kata=[
+  "Halo cuy 👋",
+  "PUBLIC5GB best seller ⭐",
+  "Panelnya ngebut loh 🚀",
+  "Pencet aku dong 💛",
+  "Nokos mulai 3 ribuan 😱",
+  "Chat Owner kalo bingung ya",
+  "Jangan cuma diliat 😭"
+];
+let urutan=0;
+setInterval(()=>{
+  urutan=(urutan+1)%kata.length;
+  omongan.innerText=kata[urutan];
+},3200);
+
+tante.onclick=function(e){
+  tante.classList.remove("loncat");
+  void tante.offsetWidth;
+  tante.classList.add("loncat");
+  omongan.innerText=["Wiii 💛","Lagi dong 😆","Hehe ketauan","Order yuk ⭐"][Math.floor(Math.random()*4)];
+
+  for(let i=0;i<18;i++){
+    const h=document.createElement("div");
+    h.className="hatiTante";
+    h.innerText=["💛","⭐","✨","🫶"][i%4];
+    h.style.left=e.clientX+"px";
+    h.style.top=e.clientY+"px";
+    h.style.fontSize=(16+Math.random()*20)+"px";
+    document.body.appendChild(h);
+    const dx=(Math.random()-.5)*240;
+    h.animate([
+      {transform:"translate(-50%,-50%)",opacity:1},
+      {transform:`translate(${dx}px,-190px) rotate(${Math.random()*360}deg)`,opacity:0}
+    ],{duration:1100,easing:"ease-out"}).onfinish=()=>h.remove();
+  }
+};
+</script>
 </body>
 </html>
