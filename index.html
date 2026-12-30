@@ -745,5 +745,108 @@ document.getElementById("partyYorr").onclick=function(){
   setTimeout(()=>{if(kotak.parentNode)kotak.remove();},9000);
 })();
 </script>
+<style>
+#nextGenYorr{text-align:center;padding:26px 16px 6px;font-weight:900}
+#nextGenYorr small{display:inline-block;background:#fff;border:3px solid #111;border-radius:999px;padding:7px 14px;box-shadow:3px 3px 0 #111;font-size:11px;letter-spacing:2px}
+#nextGenYorr h2{font-size:42px;line-height:1.12;margin-top:16px;color:#111}
+#kataKetikYorr{background:#ffd400;padding:0 10px;border:3px solid #111;box-shadow:4px 4px 0 #111;display:inline-block;min-height:54px}
+#kursorNext{animation:kursorKedip2 .7s steps(1) infinite}
+@keyframes kursorKedip2{50%{opacity:0}}
+
+#popupOrderYorr{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:18px}
+#popupOrderYorr.muncul{display:flex}
+.kotakOrderYorr{background:#fff;width:100%;max-width:460px;border:3px solid #111;border-radius:24px;box-shadow:7px 7px 0 #111;padding:24px;animation:popupNaik .28s ease}
+@keyframes popupNaik{from{transform:translateY(45px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+.kotakOrderYorr h3{text-align:center;font-size:24px;font-weight:900;margin-bottom:18px}
+.paketOrderYorr{display:flex;justify-content:space-between;align-items:center;gap:12px;border:3px solid #111;border-radius:16px;padding:14px 16px;margin-bottom:18px}
+.paketOrderYorr small{display:block;font-size:11px;font-weight:900;letter-spacing:1px}
+.paketOrderYorr b{font-size:21px}
+#hargaOrderYorr{background:#ffd400;border:3px solid #111;border-radius:10px;padding:6px 10px;font-weight:900;white-space:nowrap}
+.labelOrderYorr{font-size:12px;font-weight:900;letter-spacing:1px;margin-bottom:8px}
+#usernameOrderYorr{width:100%;box-sizing:border-box;border:3px solid #111;border-radius:14px;padding:15px;font-size:16px;outline:none;box-shadow:3px 3px 0 #ffd400}
+#usernameOrderYorr.goyang{animation:goyangSalah .35s}
+@keyframes goyangSalah{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#lanjutOrderYorr{width:100%;margin-top:20px;background:#111;color:#fff;border:3px solid #111;border-radius:14px;padding:16px;font-weight:900;font-size:15px;box-shadow:4px 4px 0 #ffd400;cursor:pointer}
+#batalOrderYorr{width:100%;margin-top:12px;background:#fff;color:#111;border:3px solid #111;border-radius:14px;padding:14px;font-weight:900;cursor:pointer}
+</style>
+
+<div id="popupOrderYorr">
+  <div class="kotakOrderYorr">
+    <h3>KONFIGURASI SERVER</h3>
+    <div class="paketOrderYorr">
+      <div><small>PAKET DIPILIH</small><b id="namaOrderYorr">PUBLIC5GB</b></div>
+      <div id="hargaOrderYorr">Rp 8.000</div>
+    </div>
+    <div class="labelOrderYorr">USERNAME PANEL SERVER</div>
+    <input id="usernameOrderYorr" placeholder="Contoh: user123" autocomplete="off">
+    <button id="lanjutOrderYorr">LANJUT PEMBAYARAN</button>
+    <button id="batalOrderYorr">BATAL</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 1. Next Gen ngetik ganti-ganti
+  const hero=document.createElement("div");
+  hero.id="nextGenYorr";
+  hero.innerHTML=`<small>● PREMIUM PTERODACTYL HOSTING</small>
+    <h2>Next Gen<br><span id="kataKetikYorr"></span><span id="kursorNext">_</span></h2>`;
+  const header=document.querySelector("header");
+  if(header) header.after(hero); else document.body.prepend(hero);
+
+  const kata=["Panel Public.","VPS Server.","Python Apps.","Nokos Indo.","Cloud Hosting."];
+  const tempat=document.getElementById("kataKetikYorr");
+  let k=0,i=0,hapus=false;
+  (function ketik(){
+    const teks=kata[k];
+    tempat.innerText=teks.slice(0,i);
+    let jeda=hapus?38:82;
+    if(!hapus && i===teks.length){jeda=1500;hapus=true;}
+    else if(hapus && i===0){hapus=false;k=(k+1)%kata.length;jeda=320;}
+    else i+=hapus?-1:1;
+    setTimeout(ketik,jeda);
+  })();
+
+  // 2. Popup order, cuma username
+  const popup=document.getElementById("popupOrderYorr");
+  const input=document.getElementById("usernameOrderYorr");
+  let produk="Panel",harga="";
+
+  document.addEventListener("click",function(e){
+    const tombol=e.target.closest("a,button");
+    if(!tombol || !tombol.innerText.toUpperCase().includes("ORDER")) return;
+    if(tombol.id==="lanjutOrderYorr") return;
+
+    const kartu=tombol.closest(".card")||tombol.parentElement;
+    const isi=kartu?kartu.innerText:"";
+    if(/nokos/i.test(isi)) return; // nokos langsung WA seperti semula
+
+    e.preventDefault(); e.stopPropagation();
+    const cocok=isi.match(/(PUBLIC|PRIVATE)\s?\d+\s?GB|UNLI\s?PANEL|\d+\s?GB\s?PANEL/i);
+    produk=cocok?cocok[0].replace(/\s+/g,"").toUpperCase():"Panel YorrShop";
+    const cocokHarga=isi.match(/Rp\s?[\d.]+/i);
+    harga=cocokHarga?cocokHarga[0]:"";
+    document.getElementById("namaOrderYorr").innerText=produk;
+    document.getElementById("hargaOrderYorr").innerText=harga;
+    input.value="";
+    popup.classList.add("muncul");
+    setTimeout(()=>input.focus(),250);
+  },true);
+
+  document.getElementById("batalOrderYorr").onclick=()=>popup.classList.remove("muncul");
+  popup.onclick=e=>{if(e.target===popup)popup.classList.remove("muncul");};
+
+  document.getElementById("lanjutOrderYorr").onclick=function(){
+    const username=input.value.trim();
+    if(!username){
+      input.classList.remove("goyang"); void input.offsetWidth;
+      input.classList.add("goyang"); input.focus(); return;
+    }
+    const pesan=`HALO KAK YORR AKU MAU BELI PANEL\n\nProduk: ${produk}\nHarga: ${harga}\nUsername Panel: ${username}\n\nDitunggu pembayarannya kak`;
+    window.open("https://wa.me/6283844183164?text="+encodeURIComponent(pesan),"_blank");
+    popup.classList.remove("muncul");
+  };
+})();
+</script>
 </body>
 </html>
