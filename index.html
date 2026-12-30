@@ -138,5 +138,40 @@ document.getElementById("katalog").scrollIntoView({behavior:"smooth"});
 }
 cari.oninput=()=>{const q=cari.value.toLowerCase();document.querySelectorAll(".cari-item").forEach(k=>k.classList.toggle("sembunyi",!k.innerText.toLowerCase().includes(q)))};
 </script>
+<style>
+button,a,.card{transition:all .12s ease;-webkit-tap-highlight-color:transparent}
+button:active,a:active{transform:translate(4px,4px)!important;box-shadow:0 0 0 #111!important;filter:brightness(.92)}
+.card{cursor:pointer}
+.card:active{transform:translate(4px,4px);box-shadow:2px 2px 0 #111}
+.card.kepilih{outline:4px solid #ffc400;transform:scale(1.02);box-shadow:8px 8px 0 #111}
+nav button.aktif{background:#111!important;color:#ffc400!important}
+@keyframes nyala{0%,100%{background:transparent}50%{background:#fff3b0}}
+section.nyala{animation:nyala .45s ease 3;border-radius:18px}
+</style>
+<script>
+document.querySelectorAll("nav button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    document.querySelectorAll("nav button").forEach(x=>x.classList.remove("aktif"));
+    b.classList.add("aktif");
+  });
+});
+const tampilLama=tampil;
+tampil=function(menu){
+  tampilLama(menu);
+  const daftar=menu==="semua"?["panel","nokos","sewa"]:[menu];
+  daftar.forEach((x,i)=>{
+    const sec=document.getElementById("sec-"+x);
+    setTimeout(()=>{sec.classList.remove("nyala");void sec.offsetWidth;sec.classList.add("nyala")},i*250);
+  });
+  if(menu!=="semua")setTimeout(()=>document.getElementById("sec-"+menu).scrollIntoView({behavior:"smooth"}),80);
+};
+document.addEventListener("click",e=>{
+  const kartu=e.target.closest(".card");
+  if(!kartu||e.target.closest("a"))return;
+  document.querySelectorAll(".card.kepilih").forEach(k=>k.classList.remove("kepilih"));
+  kartu.classList.add("kepilih");
+  kartu.scrollIntoView({behavior:"smooth",block:"center"});
+});
+</script>
 </body>
 </html>
