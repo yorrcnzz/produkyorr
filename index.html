@@ -1237,5 +1237,19 @@ alert('Akun '+nama+' berhasil dibuat 🎉');
 refreshAkunYorr();
 if(!userYorr)setTimeout(bukaAkunYorr,2500);
 </script>
+<script>
+setInterval(()=>{
+document.querySelectorAll('a,button,div').forEach(el=>{
+const teks=(el.textContent||'').trim();
+if((teks.includes('Chat Owner')||teks==='💬 Chat')&&el.children.length<3){
+el.style.display='none';
+}
+if(teks.includes('Order #')&&teks.includes('berhasil')&&el.children.length<6){
+el.style.bottom='90px';
+el.style.zIndex='99997';
+}
+});
+},500);
+</script>
 </body>
 </html>
