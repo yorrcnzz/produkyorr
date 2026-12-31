@@ -1185,5 +1185,57 @@ dan TERIMA KASIH UNTUK SEMUA PARTNERKU YANG SUDAH IKUT BERGABUNG KE COMMUNITY YO
 DAN KAMI UCAPKAN SELAMAT UNTUK NYA YANG SUDAH BERKELUARGA SEMOGA BAHAGIA SELALU</div>`;
 document.body.appendChild(m);
 </script>
+<script>
+let userYorr=JSON.parse(localStorage.getItem('userYorr')||'null');
+const barYorr=document.createElement('div');
+barYorr.style='position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid #000;display:flex;z-index:99998;padding:8px 4px calc(8px + env(safe-area-inset-bottom))';
+barYorr.innerHTML=`
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})" style="flex:1;background:none;border:none;font-weight:800;font-size:12px">🏠<br>Beranda</button>
+<button onclick="document.querySelector('main').scrollIntoView({behavior:'smooth'})" style="flex:1;background:none;border:none;font-weight:800;font-size:12px">🧾<br>Pesanan</button>
+<button onclick="window.open('https://wa.me/62838418163164','_blank')" style="flex:1;background:none;border:none;font-weight:800;font-size:12px">🎫<br>Tiket</button>
+<button onclick="bukaAkunYorr()" style="flex:1;background:none;border:none;font-weight:800;font-size:12px"><img id="ppKecilYorr" style="width:24px;height:24px;border-radius:50%;object-fit:cover;border:2px solid #000;vertical-align:middle"><br><span id="namaKecilYorr">Akun</span></button>`;
+document.body.appendChild(barYorr);
+document.body.style.paddingBottom='90px';
+
+const modalAkun=document.createElement('div');
+modalAkun.style='display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:99999;padding:20px';
+modalAkun.innerHTML=`<div style="background:#fff;border:3px solid #000;border-radius:16px;box-shadow:5px 5px 0 #000;padding:24px;max-width:400px;margin:60px auto;text-align:center;color:#111">
+<button onclick="this.closest('div').parentElement.style.display='none'" style="float:right;background:#ff3b30;color:#fff;border:2px solid #000;border-radius:8px;padding:4px 12px;font-weight:800">X</button>
+<img id="ppBesarYorr" style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #000;cursor:pointer">
+<p style="font-size:12px;margin:6px 0">Pencet foto buat ganti dari galeri</p>
+<input type="file" id="filePpYorr" accept="image/*" style="display:none">
+<h3 id="judulAkunYorr">Buat Akun Dulu</h3>
+<input id="inputNamaYorr" placeholder="Ketik username kamu..." style="width:100%;padding:12px;border:2px solid #000;border-radius:10px;margin:12px 0;font-weight:700;box-sizing:border-box">
+<button id="simpanAkunYorr" style="width:100%;padding:12px;background:#ffc400;border:2px solid #000;border-radius:10px;box-shadow:3px 3px 0 #000;font-weight:900">SIMPAN AKUN</button>
+</div>`;
+document.body.appendChild(modalAkun);
+
+function gambarPpYorr(){return userYorr&&userYorr.pp?userYorr.pp:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="%23ffc400"/><text x="50" y="62" font-size="42" text-anchor="middle">👤</text></svg>'}
+function refreshAkunYorr(){
+document.getElementById('ppKecilYorr').src=gambarPpYorr();
+document.getElementById('ppBesarYorr').src=gambarPpYorr();
+document.getElementById('namaKecilYorr').textContent=userYorr?userYorr.nama:'Akun';
+document.getElementById('judulAkunYorr').textContent=userYorr?'Halo, '+userYorr.nama+' 👋':'Buat Akun Dulu';
+document.getElementById('inputNamaYorr').value=userYorr?userYorr.nama:'';
+}
+function bukaAkunYorr(){refreshAkunYorr();modalAkun.style.display='block'}
+document.getElementById('ppBesarYorr').onclick=()=>document.getElementById('filePpYorr').click();
+document.getElementById('filePpYorr').onchange=e=>{
+const file=e.target.files[0];if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{userYorr=userYorr||{nama:document.getElementById('inputNamaYorr').value||'Member'};userYorr.pp=reader.result;localStorage.setItem('userYorr',JSON.stringify(userYorr));refreshAkunYorr()};
+reader.readAsDataURL(file);
+};
+document.getElementById('simpanAkunYorr').onclick=()=>{
+const nama=document.getElementById('inputNamaYorr').value.trim();
+if(!nama)return alert('Isi username dulu cok');
+userYorr={nama:nama,pp:userYorr?userYorr.pp:''};
+localStorage.setItem('userYorr',JSON.stringify(userYorr));
+refreshAkunYorr();modalAkun.style.display='none';
+alert('Akun '+nama+' berhasil dibuat 🎉');
+};
+refreshAkunYorr();
+if(!userYorr)setTimeout(bukaAkunYorr,2500);
+</script>
 </body>
 </html>
