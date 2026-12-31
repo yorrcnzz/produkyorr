@@ -41,6 +41,12 @@ h2 span{background:#ffc400;border:3px solid #111;border-radius:10px;padding:0 10
 .link{display:block;background:#fff;border:2px solid #111;border-radius:12px;padding:14px;margin:10px 0;color:#111;text-decoration:none;font-weight:800;box-shadow:3px 3px 0 #111;word-break:break-all}
 footer{text-align:center;padding:30px 14px;line-height:1.7;color:#444}
 .sembunyi{display:none!important}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.logoY{width:46px;height:46px;background:#111;color:#FFB800;border:3px solid #111;border-radius:13px;box-shadow:3px 3px 0 #111;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;font-style:italic;transform:rotate(-4deg);position:relative;flex-shrink:0}
+.logoY:after{content:"";position:absolute;right:-5px;top:-5px;width:12px;height:12px;background:#00C853;border:2.5px solid #111;border-radius:50%}
+.namaToko{font-size:30px;font-weight:900;letter-spacing:-1px;line-height:1;color:#111}
+.namaToko span{background:#111;color:#FFB800;padding:1px 8px;border-radius:8px;margin-left:2px}
+.tagToko{font-size:10px;font-weight:800;letter-spacing:2.5px;margin-top:4px;color:#111}
 </style>
 </head>
 <body>
@@ -48,7 +54,7 @@ footer{text-align:center;padding:30px 14px;line-height:1.7;color:#444}
 <div id="loading"><div class="spin"></div><b>INITIALIZING SYSTEM</b><span id="persen">0%</span></div>
 
 <header>
-<div class="logo">⬛ YorrShop <small>● ENTERPRISE CLOUD</small></div>
+<div class="brand"><div class="logoY">Y</div><div><div class="namaToko">Yorr<span>Shop</span></div><div class="tagToko">● PANEL • NOKOS • BOT 24/7</div></div></div>
 <nav>
 <button onclick="tampil('panel')">📌 Panel</button>
 <button class="kuning" onclick="tampil('nokos')">🍃 Nokos</button>
