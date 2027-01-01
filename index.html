@@ -1417,5 +1417,60 @@ kotak.onclick=()=>{clearInterval(lagiNgetikYorr);tempat.textContent=teksCatatanA
 },1150);
 });
 </script>
+<script>
+// 1. TOMBOL KEMBALI BALIK KE LAYAR AWAL DULU
+let lagiDiKatalogYorr=false;
+history.pushState({yorr:'awal'},'');
+document.addEventListener('click',e=>{
+const tombol=e.target.closest('button,a');
+if(tombol&&tombol.textContent.includes('Mulai Sekarang')&&!lagiDiKatalogYorr){
+lagiDiKatalogYorr=true;
+history.pushState({yorr:'katalog'},'');
+}
+});
+window.addEventListener('popstate',()=>{
+if(!lagiDiKatalogYorr)return;
+lagiDiKatalogYorr=false;
+const hero=[...document.querySelectorAll('h1,h2,div')].find(el=>el.textContent.trim()==='Next Gen'||el.textContent.includes('Cloud Hosting.'));
+if(hero)hero.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'});
+const bar=[...document.querySelectorAll('div')].find(el=>el.textContent.includes('Beranda')&&el.textContent.includes('Pesanan')&&el.style.position==='fixed');
+if(bar)bar.style.transform='translateY(0)';
+});
+
+// 2. KARTU PRODUK TEMA GELEMBUNG OBROLAN
+const gayaKartuYorr=document.createElement('style');
+gayaKartuYorr.textContent=`
+.kartuYorr{position:relative!important;overflow:hidden!important;background:
+radial-gradient(circle at 88% 12%,rgba(255,196,0,.55) 0 34px,transparent 35px),
+radial-gradient(circle at 8% 88%,rgba(0,166,166,.35) 0 42px,transparent 43px),
+radial-gradient(circle at 78% 82%,rgba(255,120,180,.30) 0 26px,transparent 27px),
+linear-gradient(160deg,rgba(255,248,225,.96),rgba(255,255,255,.94) 55%,rgba(224,242,255,.96))!important}
+.kartuYorr::after{content:'💬 ⭐ 💛';position:absolute;right:12px;bottom:8px;font-size:15px;opacity:.55;pointer-events:none}
+.kartuYorr2{background:
+radial-gradient(circle at 10% 10%,rgba(120,180,255,.50) 0 36px,transparent 37px),
+radial-gradient(circle at 92% 88%,rgba(255,196,0,.45) 0 44px,transparent 45px),
+radial-gradient(circle at 70% 18%,rgba(0,200,140,.28) 0 24px,transparent 25px),
+linear-gradient(160deg,rgba(232,244,255,.96),rgba(255,255,255,.94) 55%,rgba(255,240,214,.96))!important}
+`;
+document.head.appendChild(gayaKartuYorr);
+function hiasKartuYorr(){
+let nomor=0;
+document.querySelectorAll('button').forEach(tombol=>{
+if(!/ORDER (NODE|NOKOS|SEWA BOT)/.test(tombol.textContent))return;
+let kartu=tombol;
+for(let i=0;i<6&&kartu.parentElement;i++){
+kartu=kartu.parentElement;
+if(kartu.textContent.includes('HARGA')&&kartu.offsetWidth>260)break;
+}
+if(kartu&&!kartu.classList.contains('kartuYorr')){
+kartu.classList.add('kartuYorr');
+if(nomor%2===1)kartu.classList.add('kartuYorr2');
+}
+nomor++;
+});
+}
+hiasKartuYorr();
+setInterval(hiasKartuYorr,1200);
+</script>
 </body>
 </html>
