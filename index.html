@@ -1541,5 +1541,44 @@ if(nomor<semuaStok.length-1)s.remove();
 bersihinStokYorr();
 setInterval(bersihinStokYorr,700);
 </script>
+<script>
+// matiin semua interval lama yang berantem
+for(let i=1;i<10000;i++)clearInterval(i);
+
+// matiin animasi yang bikin kedip
+const gayaDiamYorr=document.createElement('style');
+gayaDiamYorr.textContent='main>*,section>*{animation:none!important}';
+document.head.appendChild(gayaDiamYorr);
+
+function stokFixYorr(nama){
+let angka=0;
+for(let i=0;i<nama.length;i++)angka=(angka*31+nama.charCodeAt(i))%100000;
+return 600+(angka%4401);
+}
+function pasangStokFixYorr(){
+document.querySelectorAll('.stokYorr').forEach(s=>s.remove());
+document.querySelectorAll('button').forEach(tombol=>{
+if(!/ORDER (NODE|NOKOS|SEWA BOT)/.test(tombol.textContent))return;
+let kartu=tombol;
+for(let i=0;i<7&&kartu.parentElement;i++){
+kartu=kartu.parentElement;
+if(kartu.textContent.includes('HARGA')&&kartu.offsetWidth>260)break;
+}
+if(!kartu||kartu.dataset.stokFix)return;
+const judul=[...kartu.querySelectorAll('.judulBubbleYorr')].filter(j=>j.offsetHeight>0);
+if(!judul.length)return;
+const judulAsli=judul[judul.length-1];
+const stok=document.createElement('div');
+stok.className='stokYorr';
+stok.innerHTML='📦 Stok tersedia: <b>'+stokFixYorr(judulAsli.textContent.trim()).toLocaleString('id-ID')+'</b> <span style="background:#22c55e;color:#fff;border:2px solid #000;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:900">READY</span>';
+stok.style='margin:4px 0 10px;font-size:13px;font-weight:700;color:#333';
+judulAsli.after(stok);
+kartu.dataset.stokFix='1';
+});
+}
+pasangStokFixYorr();
+setTimeout(pasangStokFixYorr,800);
+setTimeout(pasangStokFixYorr,2000);
+</script>
 </body>
 </html>
