@@ -1502,5 +1502,25 @@ nomor++;
 bubbleJudulYorr();
 setInterval(bubbleJudulYorr,900);
 </script>
+<script>
+function stokYorr(nama){
+let angka=0;
+for(let i=0;i<nama.length;i++)angka=(angka*31+nama.charCodeAt(i))%100000;
+return 600+(angka%4401);
+}
+function tampilStokYorr(){
+document.querySelectorAll('.judulBubbleYorr').forEach(judul=>{
+if(judul.nextElementSibling&&judul.nextElementSibling.classList.contains('stokYorr'))return;
+const stok=stokYorr(judul.textContent.trim());
+const baris=document.createElement('div');
+baris.className='stokYorr';
+baris.innerHTML='📦 Stok tersedia: <b>'+stok.toLocaleString('id-ID')+'</b> <span style="background:#22c55e;color:#fff;border:2px solid #000;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:900">READY</span>';
+baris.style='margin:2px 0 10px;font-size:13px;font-weight:700;color:#333';
+judul.after(baris);
+});
+}
+tampilStokYorr();
+setInterval(tampilStokYorr,900);
+</script>
 </body>
 </html>
