@@ -1717,5 +1717,23 @@ if(kartu)kartu.classList.add('kacaFinalYorr');
 paksaKacaYorr();
 setInterval(paksaKacaYorr,1000);
 </script>
+<script>
+function paksaBeningYorr(){
+document.querySelectorAll('main,section,article,div').forEach(el=>{
+if(el.classList.contains('judulBubbleYorr'))return;
+if(el.closest('header'))return;
+if(el.id==='modalCatatan'||el.closest('#modalCatatan'))return;
+const gaya=getComputedStyle(el);
+if(gaya.position==='fixed')return;
+if(el.offsetWidth<220||el.offsetHeight<55)return;
+el.style.setProperty('background','rgba(255,255,255,.10)','important');
+el.style.setProperty('background-image','none','important');
+el.style.setProperty('backdrop-filter','blur(10px) saturate(1.5)','important');
+el.style.setProperty('-webkit-backdrop-filter','blur(10px) saturate(1.5)','important');
+});
+}
+paksaBeningYorr();
+setInterval(paksaBeningYorr,1000);
+</script>
 </body>
 </html>
