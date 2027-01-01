@@ -1735,5 +1735,40 @@ el.style.setProperty('-webkit-backdrop-filter','blur(10px) saturate(1.5)','impor
 paksaBeningYorr();
 setInterval(paksaBeningYorr,1000);
 </script>
+<script>
+// 1. BUANG EFEK KACA BIAR GA PATAH-PATAH
+const gayaBeresYorr=document.createElement('style');
+gayaBeresYorr.textContent=`
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body::before{display:none!important}
+.kacaFinalYorr,.kartuYorr,.kartuYorr2{background:#fff!important}
+.kacaFinalYorr div:not(.judulBubbleYorr),
+.kartuYorr div:not(.judulBubbleYorr){background:#fff!important}
+main>*,section>*{animation:none!important}
+`;
+document.head.appendChild(gayaBeresYorr);
+
+// 2. BENERIN NEXT GEN YANG MACET NGETIK
+function beresinNextGenYorr(){
+document.querySelectorAll('h1,h2,div,span').forEach(el=>{
+if(el.children.length>0)return;
+const teks=el.textContent.trim();
+if(/^Clo_?$/.test(teks)||teks==='Cloud_')el.textContent='Cloud Hosting.';
+if(/^P_?$/.test(teks)){
+let kotak=el;
+for(let i=0;i<4&&kotak.parentElement;i++){
+kotak=kakakBeres(kotak);
+if(kotak.textContent.includes('Next Gen')&&kotak.offsetHeight<180)break;
+}
+function kakakBeres(x){return x.parentElement}
+if(kotak&&kotak.offsetHeight<180)kotak.style.display='none';
+}
+});
+}
+beresinNextGenYorr();
+setTimeout(beresinNextGenYorr,800);
+setTimeout(beresinNextGenYorr,2000);
+setTimeout(beresinNextGenYorr,4000);
+</script>
 </body>
 </html>
