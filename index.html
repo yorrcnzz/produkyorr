@@ -1522,5 +1522,24 @@ judul.after(baris);
 tampilStokYorr();
 setInterval(tampilStokYorr,900);
 </script>
+<script>
+function bersihinStokYorr(){
+document.querySelectorAll('.stokYorr').forEach(stok=>{
+let kartu=stok;
+for(let i=0;i<6&&kartu.parentElement;i++){
+kartu=kartu.parentElement;
+if(kartu.textContent.includes('HARGA')&&kartu.textContent.includes('ORDER'))break;
+}
+const semuaStok=kartu.querySelectorAll('.stokYorr');
+if(semuaStok.length>1){
+semuaStok.forEach((s,nomor)=>{
+if(nomor<semuaStok.length-1)s.remove();
+});
+}
+});
+}
+bersihinStokYorr();
+setInterval(bersihinStokYorr,700);
+</script>
 </body>
 </html>
