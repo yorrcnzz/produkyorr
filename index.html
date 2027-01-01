@@ -1350,5 +1350,72 @@ setTimeout(()=>{transisiYorr.style.display='none';lagiTransisiYorr=false},360);
 },880);
 },true);
 </script>
+<script>
+// 1. LOADING AWAL DILAMAIN + DIKERENIN
+const splashYorr=document.createElement('div');
+splashYorr.style='position:fixed;inset:0;z-index:100001;background:linear-gradient(180deg,#fff8e1,#ffe27a);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#111;padding:24px';
+splashYorr.innerHTML=`
+<div style="font-size:30px">⭐ 💛 ✨</div>
+<div style="width:110px;height:110px;background:#111;color:#ffc400;border:4px solid #000;border-radius:30px;box-shadow:6px 6px 0 #000;display:flex;align-items:center;justify-content:center;font-size:62px;font-weight:900;margin:18px 0">Y</div>
+<h2 style="font-size:30px;margin:0">Selamat Datang di<br><span style="background:#ffc400;border:3px solid #000;border-radius:10px;padding:2px 14px">Yorr Official</span></h2>
+<p style="font-weight:700;margin:18px 0 6px">Panel • Nokos • Sewa Bot 24/7</p>
+<p style="margin:0;font-size:13px">Lagi nyiapin tokonya buat kamu...</p>
+<div style="width:240px;height:18px;background:#fff;border:3px solid #000;border-radius:999px;margin-top:22px;overflow:hidden"><div id="barSplashYorr" style="height:100%;width:0;background:#111"></div></div>
+<p id="persenSplashYorr" style="font-weight:900;margin-top:10px">0%</p>`;
+document.body.appendChild(splashYorr);
+let persenSplash=0;
+const jalanSplash=setInterval(()=>{
+persenSplash+=2;
+document.getElementById('barSplashYorr').style.width=persenSplash+'%';
+document.getElementById('persenSplashYorr').textContent=persenSplash>=100?'100% - Siap! 🎉':persenSplash+'%';
+if(persenSplash>=100){clearInterval(jalanSplash);setTimeout(()=>{splashYorr.style.transition='opacity .5s';splashYorr.style.opacity='0';setTimeout(()=>splashYorr.remove(),520)},500)}
+},62);
+
+// 3. MENU ATAS DIKECILIN + TRANSPARAN
+const gayaKecilYorr=document.createElement('style');
+gayaKecilYorr.textContent=`
+header{background:rgba(255,196,0,.9)!important;backdrop-filter:blur(8px);padding:6px 10px 8px!important}
+header button{padding:6px 4px!important;font-size:12px!important;border-radius:10px!important}
+body{padding-top:118px!important}
+`;
+document.head.appendChild(gayaKecilYorr);
+
+// 2. MENU BAWAH ILANG PAS PENCET MULAI
+const tombolMunculYorr=document.createElement('button');
+tombolMunculYorr.textContent='☰';
+tombolMunculYorr.style='display:none;position:fixed;right:14px;bottom:16px;z-index:99998;width:46px;height:46px;border-radius:50%;background:#ffc400;border:3px solid #000;box-shadow:3px 3px 0 #000;font-weight:900;font-size:18px';
+document.body.appendChild(tombolMunculYorr);
+function menuBawahYorr(){return [...document.querySelectorAll('div')].find(el=>el.textContent.includes('Beranda')&&el.textContent.includes('Pesanan')&&el.style.position==='fixed')}
+tombolMunculYorr.onclick=()=>{const bar=menuBawahYorr();if(bar){bar.style.transition='transform .4s';bar.style.transform='translateY(0)'}tombolMunculYorr.style.display='none'};
+document.addEventListener('click',e=>{
+const tombol=e.target.closest('button,a');
+if(tombol&&tombol.textContent.includes('Mulai Sekarang')){
+setTimeout(()=>{const bar=menuBawahYorr();if(bar){bar.style.transition='transform .4s';bar.style.transform='translateY(115%)'}tombolMunculYorr.style.display='block'},1400);
+}
+});
+
+// 4. CATATAN NGETIK SENDIRI KAYAK KOMPUTER
+let teksCatatanAsli='';
+let lagiNgetikYorr=null;
+document.addEventListener('click',e=>{
+const tombol=e.target.closest('button,a');
+if(!tombol||!tombol.textContent.includes('Catatan'))return;
+setTimeout(()=>{
+const modal=document.getElementById('modalCatatan');
+if(!modal)return;
+const kotak=modal.firstElementChild;
+if(!teksCatatanAsli)teksCatatanAsli=kotak.innerText.replace(/^X\n?/,'');
+kotak.innerHTML='<button onclick="document.getElementById(\'modalCatatan\').style.display=\'none\'" style="float:right;background:#ff3b30;color:#fff;border:2px solid #000;border-radius:8px;padding:4px 12px;font-weight:800">X</button><span id="ketikCatatanYorr"></span><span style="color:#ff3b30;font-weight:900">▌</span>';
+const tempat=document.getElementById('ketikCatatanYorr');
+let i=0;clearInterval(lagiNgetikYorr);
+lagiNgetikYorr=setInterval(()=>{
+i+=3;tempat.textContent=teksCatatanAsli.slice(0,i);
+modal.scrollTop=modal.scrollHeight;
+if(i>=teksCatatanAsli.length)clearInterval(lagiNgetikYorr);
+},12);
+kotak.onclick=()=>{clearInterval(lagiNgetikYorr);tempat.textContent=teksCatatanAsli};
+},1150);
+});
+</script>
 </body>
 </html>
