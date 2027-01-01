@@ -1649,5 +1649,41 @@ header button{opacity:.92}
 `;
 document.head.appendChild(gayaTransparanYorr);
 </script>
+<script>
+const gayaKacaYorr=document.createElement('style');
+gayaKacaYorr.textContent=`
+body{background:linear-gradient(180deg,#fff3c4,#ffe9f3 35%,#e0f2ff 70%,#e6ffe9)!important;background-attachment:fixed!important}
+.kartuYorr,.kartuYorr2{
+background:rgba(255,255,255,.34)!important;
+backdrop-filter:blur(10px) saturate(1.5);
+-webkit-backdrop-filter:blur(10px) saturate(1.5);
+border:2px solid rgba(0,0,0,.55)!important;
+box-shadow:5px 5px 0 rgba(0,0,0,.55)!important;
+}
+.kartuYorr div:not(.judulBubbleYorr){
+background:rgba(255,255,255,.42)!important;
+backdrop-filter:blur(6px);
+-webkit-backdrop-filter:blur(6px);
+}
+.kartuYorr::after{display:none!important}
+`;
+document.head.appendChild(gayaKacaYorr);
+
+// Sekalian buang kotak "Hal" yang nyangkut di bawah itu
+setInterval(()=>{
+document.querySelectorAll('div').forEach(el=>{
+const teks=el.textContent.trim();
+if(/^Ha+l?▌?$/.test(teks)&&el.children.length<3&&el.offsetHeight>30&&el.offsetHeight<110){
+let kotak=el;
+for(let i=0;i<5&&kotak.parentElement;i++){
+if(getComputedStyle(kotak).position==='fixed')break;
+kotak=kakakKaca(kotak);
+}
+function kakakKaca(x){return x.parentElement}
+if(getComputedStyle(kotak).position==='fixed')kotak.style.display='none';
+}
+});
+},800);
+</script>
 </body>
 </html>
