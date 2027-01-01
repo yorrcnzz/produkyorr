@@ -1821,5 +1821,55 @@ document.body.style.overflow='';
 setTimeout(()=>introYorr.remove(),520);
 };
 </script>
+<script>
+// Buang 3 loading lama, sisain intro item doang
+function buangLoadingLamaYorr(){
+document.querySelectorAll('div,section').forEach(el=>{
+const teks=el.textContent;
+if(!teks.includes('Lagi nyiapin tokonya')&&!teks.includes('Selamat Datang di Website'))return;
+let kotak=el;
+for(let i=0;i<8&&kotak.parentElement&&kotak.parentElement!==document.body;i++){
+kotak=kakakLoading(kotak);
+if(getComputedStyle(kotak).position==='fixed')break;
+}
+function kakakLoading(x){return x.parentElement}
+if(getComputedStyle(kotak).position==='fixed')kotak.remove();
+});
+}
+buangLoadingLamaYorr();
+setTimeout(buangLoadingLamaYorr,600);
+setTimeout(buangLoadingLamaYorr,1500);
+
+// Benerin logo intro yang jadi kotak coklat
+const gayaIntroFix=document.createElement('style');
+gayaIntroFix.textContent=`
+#introFixYorr,#introFixYorr div,#introFixYorr h2,#introFixYorr p{
+background:transparent!important;
+box-shadow:none!important;
+border:none!important;
+backdrop-filter:none!important;
+animation-name:introMuncul,introApi,introTahun,introNaik,introKelip;
+}
+#introFixYorr button{
+background:linear-gradient(180deg,#ffd34d,#ff9500)!important;
+box-shadow:0 0 26px rgba(255,160,0,.65)!important;
+}
+`;
+document.head.appendChild(gayaIntroFix);
+function tandaiIntroYorr(){
+const tombol=document.getElementById('masukTokoYorr');
+if(!tombol)return;
+let kotak=tombol;
+for(let i=0;i<6&&kotak.parentElement;i++){
+kotak=kakakIntro(kotak);
+if(getComputedStyle(kotak).position==='fixed')break;
+}
+function kakakIntro(x){return x.parentElement}
+kotak.id='introFixYorr';
+kotak.style.background='#000';
+}
+tandaiIntroYorr();
+setTimeout(tandaiIntroYorr,300);
+</script>
 </body>
 </html>
