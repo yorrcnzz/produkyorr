@@ -1472,5 +1472,35 @@ nomor++;
 hiasKartuYorr();
 setInterval(hiasKartuYorr,1200);
 </script>
+<script>
+const gayaJudulYorr=document.createElement('style');
+gayaJudulYorr.textContent=`
+.judulBubbleYorr{display:inline-block!important;position:relative!important;color:#fff!important;padding:8px 18px!important;margin:6px 0 10px!important;border:3px solid #000!important;border-radius:20px 20px 20px 4px!important;box-shadow:4px 4px 0 #000!important;line-height:1.15!important}
+.judulBubbleYorr::after{content:'';position:absolute;left:-3px;bottom:-13px;border:7px solid transparent;border-top-color:#000;border-left-color:#000}
+`;
+document.head.appendChild(gayaJudulYorr);
+
+const warnaBubbleYorr=[
+'linear-gradient(135deg,#111,#3a3a3a)',
+'linear-gradient(135deg,#7c3aed,#db2777)',
+'linear-gradient(135deg,#0891b2,#2563eb)',
+'linear-gradient(135deg,#ea580c,#f59e0b)',
+'linear-gradient(135deg,#059669,#0aa6a6)'
+];
+function bubbleJudulYorr(){
+let nomor=0;
+document.querySelectorAll('h1,h2,h3,div,span,p').forEach(el=>{
+if(el.children.length>0||el.classList.contains('judulBubbleYorr'))return;
+const teks=el.textContent.trim();
+if(!/^(PUBLIC|Server #|Python \d|Paket \d|Jadi owner|Partner |Tangan kanan|\d+ hari)/.test(teks))return;
+if(teks.length>32)return;
+el.classList.add('judulBubbleYorr');
+el.style.background=warnaBubbleYorr[nomor%warnaBubbleYorr.length];
+nomor++;
+});
+}
+bubbleJudulYorr();
+setInterval(bubbleJudulYorr,900);
+</script>
 </body>
 </html>
