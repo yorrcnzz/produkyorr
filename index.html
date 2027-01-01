@@ -1685,5 +1685,37 @@ if(getComputedStyle(kotak).position==='fixed')kotak.style.display='none';
 });
 },800);
 </script>
+<script>
+const gayaKacaFinal=document.createElement('style');
+gayaKacaFinal.textContent=`
+.kacaFinalYorr{
+background:rgba(255,255,255,.08)!important;
+backdrop-filter:blur(12px) saturate(1.6);
+-webkit-backdrop-filter:blur(12px) saturate(1.6);
+border:2px solid rgba(0,0,0,.5)!important;
+box-shadow:5px 5px 0 rgba(0,0,0,.45)!important;
+}
+.kacaFinalYorr div:not(.judulBubbleYorr){
+background:rgba(255,255,255,.14)!important;
+backdrop-filter:blur(6px);
+-webkit-backdrop-filter:blur(6px);
+}
+`;
+document.head.appendChild(gayaKacaFinal);
+
+function paksaKacaYorr(){
+document.querySelectorAll('button').forEach(tombol=>{
+if(!/ORDER (NODE|NOKOS|SEWA BOT)/.test(tombol.textContent))return;
+let kartu=tombol;
+for(let i=0;i<7&&kartu.parentElement;i++){
+kartu=kartu.parentElement;
+if(kartu.textContent.includes('HARGA')&&kartu.offsetWidth>260&&kartu.offsetHeight>150)break;
+}
+if(kartu)kartu.classList.add('kacaFinalYorr');
+});
+}
+paksaKacaYorr();
+setInterval(paksaKacaYorr,1000);
+</script>
 </body>
 </html>
