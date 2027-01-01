@@ -1580,5 +1580,28 @@ pasangStokFixYorr();
 setTimeout(pasangStokFixYorr,800);
 setTimeout(pasangStokFixYorr,2000);
 </script>
+<script>
+// Penyelamat loading macet + stok lama
+const gayaPenyelamat=document.createElement('style');
+gayaPenyelamat.textContent='.stokYorr{display:none!important}';
+document.head.appendChild(gayaPenyelamat);
+
+setTimeout(()=>{
+const splash=[...document.querySelectorAll('div')].find(el=>el.textContent.includes('Lagi nyiapin tokonya buat kamu')&&el.style.position==='fixed');
+if(!splash)return;
+const persen=splash.querySelector('p:last-of-type');
+const bar=splash.querySelector('div div');
+let angka=0;
+const jalan=setInterval(()=>{
+angka+=4;
+if(bar)bar.style.width=angka+'%';
+if(persen)persen.textContent=angka>=100?'100% - Siap! 🎉':angka+'%';
+if(angka>=100){
+clearInterval(jalan);
+setTimeout(()=>{splash.style.transition='opacity .5s';splash.style.opacity='0';setTimeout(()=>splash.remove(),520)},400);
+}
+},70);
+},300);
+</script>
 </body>
 </html>
