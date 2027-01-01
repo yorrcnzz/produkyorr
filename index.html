@@ -1871,5 +1871,71 @@ kotak.style.background='#000';
 tandaiIntroYorr();
 setTimeout(tandaiIntroYorr,300);
 </script>
+<script>
+(function(){
+const lama=document.getElementById('masukTokoYorr');
+if(lama){let k=lama;while(k.parentElement&&k.parentElement!==document.body)k=k.parentElement;k.remove();}
+
+function bersihin(){
+document.querySelectorAll('body > div, body > section').forEach(el=>{
+if(el.id==='introBaruYorr')return;
+const t=el.textContent||'';
+if(t.includes('INITIALIZING SYSTEM')||t.includes('Selamat Datang di')||t.includes('Lagi nyiapin tokonya')||t.includes('MASUK KE TOKO')){
+const s=getComputedStyle(el);
+if(s.position==='fixed'||s.position==='absolute')el.remove();
+}
+});
+}
+bersihin();
+const sapu=setInterval(bersihin,150);
+
+const host=document.createElement('div');
+host.id='introBaruYorr';
+host.style.cssText='position:fixed!important;inset:0!important;z-index:2147483647!important;background:#000!important;margin:0!important;padding:0!important;border:none!important;box-shadow:none!important;backdrop-filter:none!important;filter:none!important';
+document.body.appendChild(host);
+document.body.style.overflow='hidden';
+const sh=host.attachShadow({mode:'open'});
+sh.innerHTML=`
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+.wrap{height:100%;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:24px;position:relative}
+@keyframes muncul{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes tahun{to{opacity:1;transform:rotate(10deg) scale(1)}}
+@keyframes api{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes naik{to{transform:translateY(-110vh) rotate(240deg);opacity:0}}
+@keyframes kelip{0%,100%{opacity:.15}50%{opacity:1}}
+.logo{position:relative;opacity:0;animation:muncul 1.2s ease 1.2s forwards}
+.glow{position:absolute;inset:-30px;background:radial-gradient(circle,rgba(255,140,0,.35),transparent 65%);animation:api 1.4s ease-in-out infinite}
+.tahun{position:absolute;top:-20px;right:-56px;font-size:34px;font-weight:900;background:linear-gradient(90deg,#ff7a00,#ff2e88,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:rotate(14deg) scale(.4);animation:tahun .7s cubic-bezier(.2,1.8,.4,1) 2.5s forwards}
+.y{font-size:110px;font-weight:900;line-height:.9;background:linear-gradient(180deg,#fff2a8,#ffc400 45%,#ff7a00 80%,#c2410c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,140,0,.85))}
+.nama{font-size:44px;font-weight:900;letter-spacing:3px;line-height:1.05;background:linear-gradient(180deg,#fff7cc,#ffc400 50%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,140,0,.8))}
+.bawah{letter-spacing:5px;font-size:13px;font-weight:800;color:#ffb020;margin-top:10px}
+.ucapan{margin-top:40px;opacity:0;animation:muncul 1s ease 3.2s forwards}
+.ucapan h2{font-size:24px}
+.ucapan p{color:#ccc;margin-top:8px;line-height:1.6;font-size:14px}
+button{margin-top:26px;background:linear-gradient(180deg,#ffd34d,#ff9500);color:#111;border:none;font-weight:900;font-size:16px;padding:16px 34px;border-radius:14px;box-shadow:0 0 26px rgba(255,160,0,.65);opacity:0;animation:muncul 1s ease 3.9s forwards;cursor:pointer}
+.bintang{position:absolute;background:#fff;border-radius:50%;animation:kelip 2s ease-in-out infinite}
+.partikel{position:absolute;bottom:-10px;pointer-events:none;animation:naik linear forwards}
+</style>
+<div class="wrap" id="wrap">
+<div class="logo"><div class="glow"></div><div class="tahun">2027</div>
+<div class="y">Y</div><div class="nama">YORR<br>OFFICIAL</div>
+<div class="bawah">PANEL • NOKOS • SEWA BOT</div></div>
+<div class="ucapan"><h2>🎆 Selamat Tahun Baru 2027 🎆</h2>
+<p>Terima kasih sudah nemenin Yorr Official sampai sejauh ini.<br>Tahun baru, semangat baru, stok makin melimpah.</p></div>
+<button id="masuk">MASUK KE TOKO →</button>
+</div>`;
+const wrap=sh.getElementById('wrap');
+for(let i=0;i<90;i++){const b=document.createElement('span');b.className='bintang';const u=Math.random()*2.5+1;b.style.width=u+'px';b.style.height=u+'px';b.style.left=Math.random()*100+'%';b.style.top=Math.random()*100+'%';b.style.animationDelay=Math.random()*2+'s';wrap.appendChild(b);}
+const ikon=['✨','⭐','💛','🎆','🔥'];
+const hujan=setInterval(()=>{const p=document.createElement('div');p.className='partikel';p.textContent=ikon[Math.floor(Math.random()*ikon.length)];p.style.left=Math.random()*100+'%';p.style.fontSize=(14+Math.random()*20)+'px';p.style.animationDuration=(3+Math.random()*3)+'s';wrap.appendChild(p);setTimeout(()=>p.remove(),6500);},260);
+sh.getElementById('masuk').onclick=()=>{
+clearInterval(hujan);bersihin();
+host.style.transition='opacity .5s ease';host.style.opacity='0';
+document.body.style.overflow='';
+setTimeout(()=>{host.remove();bersihin();setTimeout(()=>clearInterval(sapu),2000);},520);
+};
+})();
+</script>
 </body>
 </html>
