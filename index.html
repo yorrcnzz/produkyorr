@@ -1300,5 +1300,55 @@ if(deploy)deploy.scrollIntoView({behavior:'smooth'});
 },160);
 };
 </script>
+<script>
+const gayaYorr=document.createElement('style');
+gayaYorr.textContent=`
+@keyframes naikYorr{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes goyangYorr{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(4deg) scale(1.08)}}
+@keyframes bintangYorr{0%{transform:translateY(20px) rotate(0);opacity:0}30%{opacity:1}100%{transform:translateY(-90px) rotate(180deg);opacity:0}}
+@keyframes barYorr{from{width:4%}to{width:100%}}
+button,a{transition:transform .15s ease}
+button:active,a:active{transform:scale(.94)}
+main>*,section>*{animation:naikYorr .55s ease both}
+`;
+document.head.appendChild(gayaYorr);
+
+const transisiYorr=document.createElement('div');
+transisiYorr.style='display:none;position:fixed;inset:0;z-index:100000;background:linear-gradient(180deg,#ffc400,#ffe27a);flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#111;overflow:hidden';
+transisiYorr.innerHTML=`
+<div style="position:absolute;inset:0;pointer-events:none">
+<span style="position:absolute;left:12%;bottom:18%;font-size:26px;animation:bintangYorr 1s ease infinite">⭐</span>
+<span style="position:absolute;left:78%;bottom:24%;font-size:22px;animation:bintangYorr 1.2s ease infinite">💛</span>
+<span style="position:absolute;left:62%;bottom:12%;font-size:28px;animation:bintangYorr .9s ease infinite">✨</span>
+<span style="position:absolute;left:28%;bottom:30%;font-size:20px;animation:bintangYorr 1.1s ease infinite">⭐</span>
+</div>
+<div style="width:96px;height:96px;background:#111;color:#ffc400;border:4px solid #000;border-radius:26px;box-shadow:6px 6px 0 #000;display:flex;align-items:center;justify-content:center;font-size:54px;font-weight:900;animation:goyangYorr .7s ease infinite">Y</div>
+<h2 style="margin:22px 0 4px;font-size:28px">Yorr Official</h2>
+<p id="teksTransisiYorr" style="font-weight:700;margin:0">Membuka...</p>
+<div style="width:220px;height:16px;background:#fff;border:3px solid #000;border-radius:999px;margin-top:20px;overflow:hidden">
+<div id="barTransisiYorr" style="height:100%;background:#111;border-radius:999px"></div>
+</div>`;
+document.body.appendChild(transisiYorr);
+
+let lagiTransisiYorr=false;
+document.addEventListener('click',e=>{
+const tombol=e.target.closest('button,a');
+if(!tombol||lagiTransisiYorr)return;
+const nama=tombol.textContent.trim().replace(/\s+/g,' ');
+const yangDitransisi=['Panel','Nokos','Sewa Bot','Telegram','Semua','Owner','EggVPS','Python','Catatan','Mulai Sekarang','Testimoni','Customer Service','Beranda','Pesanan','Tiket'];
+if(!yangDitransisi.some(k=>nama.includes(k)))return;
+lagiTransisiYorr=true;
+document.getElementById('teksTransisiYorr').textContent='Membuka '+nama.replace(/[^a-zA-Z ]/g,'').trim()+'... ✨';
+const bar=document.getElementById('barTransisiYorr');
+bar.style.animation='none';void bar.offsetWidth;bar.style.animation='barYorr .85s ease forwards';
+transisiYorr.style.display='flex';
+transisiYorr.style.opacity='1';
+setTimeout(()=>{
+transisiYorr.style.transition='opacity .35s ease';
+transisiYorr.style.opacity='0';
+setTimeout(()=>{transisiYorr.style.display='none';lagiTransisiYorr=false},360);
+},880);
+},true);
+</script>
 </body>
 </html>
