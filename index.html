@@ -1770,5 +1770,56 @@ setTimeout(beresinNextGenYorr,800);
 setTimeout(beresinNextGenYorr,2000);
 setTimeout(beresinNextGenYorr,4000);
 </script>
+<script>
+const introYorr=document.createElement('div');
+introYorr.style='position:fixed;inset:0;z-index:100002;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:24px';
+introYorr.innerHTML=`
+<style>
+@keyframes introMuncul{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes introTahun{to{opacity:1;transform:rotate(10deg) scale(1)}}
+@keyframes introApi{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes introNaik{to{transform:translateY(-110vh) rotate(240deg);opacity:0}}
+@keyframes introKelip{0%,100%{opacity:.15}50%{opacity:1}}
+</style>
+<div id="bintangIntroYorr" style="position:absolute;inset:0;pointer-events:none"></div>
+<div style="position:relative;opacity:0;animation:introMuncul 1.2s ease 1.2s forwards">
+<div style="position:absolute;inset:-30px;background:radial-gradient(circle,rgba(255,140,0,.35),transparent 65%);animation:introApi 1.4s ease-in-out infinite;pointer-events:none"></div>
+<div style="position:absolute;top:-20px;right:-56px;font-size:34px;font-weight:900;background:linear-gradient(90deg,#ff7a00,#ff2e88,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:rotate(14deg) scale(.4);animation:introTahun .7s cubic-bezier(.2,1.8,.4,1) 2.5s forwards">2027</div>
+<div style="font-size:110px;font-weight:900;line-height:.9;background:linear-gradient(180deg,#fff2a8,#ffc400 45%,#ff7a00 80%,#c2410c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,140,0,.85))">Y</div>
+<div style="font-size:44px;font-weight:900;letter-spacing:3px;line-height:1.05;background:linear-gradient(180deg,#fff7cc,#ffc400 50%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,140,0,.8))">YORR<br>OFFICIAL</div>
+<div style="letter-spacing:6px;font-size:13px;font-weight:800;color:#ffb020;margin-top:10px">PANEL • NOKOS • SEWA BOT</div>
+</div>
+<div style="margin-top:40px;opacity:0;animation:introMuncul 1s ease 3.2s forwards">
+<h2 style="font-size:24px;margin:0">🎆 Selamat Tahun Baru 2027 🎆</h2>
+<p style="color:#ccc;margin-top:8px;line-height:1.6;font-size:14px">Terima kasih sudah nemenin Yorr Official sampai sejauh ini.<br>Tahun baru, semangat baru, stok makin melimpah.</p>
+</div>
+<button id="masukTokoYorr" style="margin-top:26px;background:linear-gradient(180deg,#ffd34d,#ff9500);color:#111;border:none;font-weight:900;font-size:16px;padding:16px 34px;border-radius:14px;box-shadow:0 0 26px rgba(255,160,0,.65);opacity:0;animation:introMuncul 1s ease 3.9s forwards">MASUK KE TOKO →</button>`;
+document.body.appendChild(introYorr);
+document.body.style.overflow='hidden';
+
+const kotakBintangIntro=document.getElementById('bintangIntroYorr');
+for(let i=0;i<90;i++){
+const b=document.createElement('span');
+const ukuran=Math.random()*2.5+1;
+b.style.cssText='position:absolute;background:#fff;border-radius:50%;width:'+ukuran+'px;height:'+ukuran+'px;left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;animation:introKelip 2s ease-in-out infinite;animation-delay:'+(Math.random()*2)+'s';
+kotakBintangIntro.appendChild(b);
+}
+const ikonIntro=['✨','⭐','💛','🎆','🔥'];
+const partikelIntro=setInterval(()=>{
+const p=document.createElement('div');
+p.textContent=ikonIntro[Math.floor(Math.random()*ikonIntro.length)];
+p.style.cssText='position:absolute;bottom:-10px;pointer-events:none;left:'+(Math.random()*100)+'%;font-size:'+(14+Math.random()*20)+'px;animation:introNaik '+(3+Math.random()*3)+'s linear forwards';
+introYorr.appendChild(p);
+setTimeout(()=>p.remove(),6500);
+},260);
+
+document.getElementById('masukTokoYorr').onclick=()=>{
+clearInterval(partikelIntro);
+introYorr.style.transition='opacity .5s ease';
+introYorr.style.opacity='0';
+document.body.style.overflow='';
+setTimeout(()=>introYorr.remove(),520);
+};
+</script>
 </body>
 </html>
