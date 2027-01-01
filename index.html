@@ -1603,5 +1603,37 @@ setTimeout(()=>{splash.style.transition='opacity .5s';splash.style.opacity='0';s
 },70);
 },300);
 </script>
+<script>
+function buangOverlayYorr(kata){
+document.querySelectorAll('div,section').forEach(el=>{
+if(!el.textContent.includes(kata))return;
+let kotak=el;
+for(let i=0;i<8&&kotak.parentElement&&kotak.parentElement!==document.body;i++){
+kotak=kakakAman(kotak);
+if(getComputedStyle(kotak).position==='fixed')break;
+}
+function kakakAman(x){return x.parentElement}
+if(getComputedStyle(kotak).position==='fixed'&&kotak.offsetHeight>300)kotak.remove();
+});
+}
+setTimeout(()=>{
+buangOverlayYorr('Selamat Datang di');
+buangOverlayYorr('Lagi nyiapin tokonya');
+document.querySelectorAll('div').forEach(el=>{
+const teks=el.textContent.trim();
+if((teks==='Ha'||teks==='Ha▌'||teks.startsWith('Halo, selamat'))&&el.children.length<3&&el.offsetHeight<90){
+let kotak=el;
+for(let i=0;i<5&&kotak.parentElement;i++){
+if(getComputedStyle(kotak).position==='fixed')break;
+kotak=kakakAman2(kotak);
+}
+function kakakAman2(x){return x.parentElement}
+if(getComputedStyle(kotak).position==='fixed')kotak.style.display='none';
+}
+});
+document.body.style.overflow='';
+window.scrollTo(0,0);
+},2600);
+</script>
 </body>
 </html>
